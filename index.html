@@ -962,7 +962,7 @@
       gap: 10px;
     }
 
-    /* Daily Earning & Amount Same Size in One Single Row with Shine Effect */
+    /* Daily Rewards & Amount Same Size in One Single Row with Shine Effect */
     .daily-inline-pill {
       position: relative;
       overflow: hidden;
@@ -2883,7 +2883,7 @@
                     <input type="number" id="pkgAmount" placeholder="e.g. 500" required min="1">
                   </div>
                   <div class="form-group">
-                    <label for="netAmount">Total Return (₹)</label>
+                    <label for="netAmount">Total Reward (₹)</label>
                     <input type="number" id="netAmount" placeholder="e.g. 750" required min="1">
                   </div>
                   <div class="form-group">
@@ -3063,7 +3063,7 @@
           <div class="info-card">
             <form onsubmit="submitWithdraw(event)">
               <div class="form-group">
-                <label for="withdrawAmount" id="withdrawAmountLabel">Total Return Amount</label>
+                <label for="withdrawAmount" id="withdrawAmountLabel">Total Reward Amount</label>
                 <div class="locked-input-wrap">
                   <input
                     type="number"
@@ -5007,7 +5007,7 @@
 
       if (pageTitle) pageTitle.textContent = 'Withdraw Funds';
       if (balLabel) balLabel.textContent = 'Available Balance';
-      if (amtLabel) amtLabel.textContent = 'Total Return Amount';
+      if (amtLabel) amtLabel.textContent = 'Total Reward Amount';
 
       if (amountInput) {
         amountInput.value = Number(item.total || 0);
@@ -5875,13 +5875,13 @@
                 <span class="popular-pkg-amount">₹${plan.pkg}</span>
               </div>
               <div class="popular-badges-right">
-                <span class="popular-return-tag">Tenure: <strong>${plan.tenure} Days</strong></span>
-                <span class="popular-return-tag">Total Return: <strong>₹${plan.total}</strong></span>
+                <span class="popular-return-tag">Validity: <strong>${plan.tenure} Days</strong></span>
+                <span class="popular-return-tag">Total Reward: <strong>₹${plan.total}</strong></span>
               </div>
             </div>
             <div class="popular-bottom-row">
               <div class="daily-inline-pill">
-                <span>Daily Earning</span>
+                <span>Daily rewards</span>
                 <strong>${dailyText}</strong>
               </div>
               <button class="buy-btn" onclick="activatePlan(${plan.pkg}, ${plan.total}, ${plan.tenure})">Buy Now</button>
@@ -5918,8 +5918,8 @@
               <span class="tenure-badge">${plan.tenure} Days</span>
             </div>
             <div class="admin-plan-meta">
-              <span>Daily Earning: <strong style="color:#15803d;">${dailyText}</strong></span>
-              <span>Total Return: <strong>₹${plan.total}</strong></span>
+              <span>Daily rewards: <strong style="color:#15803d;">${dailyText}</strong></span>
+              <span>Total Reward: <strong>₹${plan.total}</strong></span>
             </div>
             <div class="admin-order-bar">
               <span class="admin-order-badge">Position #${idx + 1}</span>
@@ -6106,7 +6106,7 @@
       });
     }
 
-    /* ================= MY PACKAGES RENDER (DAILY EARNING BELOW PACKAGE ROW, DATE BESIDE DAILY EARNING ROW) ================= */
+    /* ================= MY PACKAGES RENDER (UNIFIED COMPLETED-STYLE LAYOUT + RUNNING ICON + LEFT DAY) ================= */
     function renderMyPackages() {
       const myPackagesList = document.getElementById('myPackagesList');
       if (!myPackagesList) return;
@@ -6133,6 +6133,21 @@
         </svg>
       `;
 
+      const runningIconSvg = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+      `;
+
+      const failedIconSvg = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="15" y1="9" x2="9" y2="15"></line>
+          <line x1="9" y1="9" x2="15" y2="15"></line>
+        </svg>
+      `;
+
       myPackagesList.innerHTML = visiblePackages.map(({ item, idx, wdState }) => {
         const dailyText = formatDaily(item.total, item.tenure);
         const totalReturnFormatted = formatINR(item.total);
@@ -6141,57 +6156,23 @@
         const startDateStr = getPackageStartDate(item);
         const isCompleted = item.status === 'Completed' || item.status === 'Withdrawn';
 
-        let badgeClass = 'status-pending';
-        let statusBadgeText = item.status;
-        let labelText = 'Pending Approval';
-        let rightBadge = `${totalTenure} Days`;
-        let rightPillClass = 'my-pkg-days-pill pending';
+        let labelText = 'Package';
         let completedDays = 0;
         let progressPercent = 0;
         let startDateLabel = 'Date:';
-
-        let showStartDateInPackageRow = true;
-        let belowPackageRowHtml = '';
-        let bottomPillLabel = 'Daily Earning';
-        let bottomPillValue = dailyText;
-        let topRightHtml = `<span class="status-badge ${badgeClass}">${statusBadgeText}</span><span class="popular-return-tag">Total Return: <strong>₹${item.total}</strong></span>`;
-        let bottomRightHtml = `<span class="${rightPillClass}">${rightBadge}</span>`;
+        let bottomRightHtml = '';
+        let progressRightText = '';
 
         let withdrawBtnClass = 'pkg-withdraw-btn locked';
         let withdrawBtnLabel = 'Withdraw';
         let withdrawBtnIcon = lockIconSvg;
 
-        if (item.status === 'Running') {
-          badgeClass = 'status-active';
-          labelText = 'Active Package';
-          rightBadge = `${daysLeft} Days Left`;
-          rightPillClass = 'my-pkg-days-pill';
-          completedDays = Math.max(0, Math.min(totalTenure, totalTenure - daysLeft));
-          progressPercent = Math.round((completedDays / totalTenure) * 100);
-          startDateLabel = 'Start:';
-          topRightHtml = `<span class="status-badge ${badgeClass}">${statusBadgeText}</span><span class="popular-return-tag">Total Return: <strong>₹${item.total}</strong></span>`;
-          bottomRightHtml = `<span class="${rightPillClass}">${rightBadge}</span>`;
-          withdrawBtnClass = 'pkg-withdraw-btn locked';
-          withdrawBtnLabel = 'Withdraw';
-          withdrawBtnIcon = lockIconSvg;
-        } else if (isCompleted) {
-          labelText = 'Package';
+        if (isCompleted) {
           completedDays = totalTenure;
           progressPercent = 100;
           startDateLabel = 'Start:';
-          showStartDateInPackageRow = false;
-
-          // Daily Earning directly below Package row, with Date beside it; Total Return in bottom pill; Completed + tick on bottom-right
-          topRightHtml = '';
-          belowPackageRowHtml = `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; padding-bottom:12px; border-bottom:1px dashed #cbd5e1;">
-              <span class="popular-return-tag">Daily Earning: <strong>${dailyText}</strong></span>
-              <span class="popular-return-tag">${startDateLabel} <strong>${startDateStr || '-'}</strong></span>
-            </div>
-          `;
-          bottomPillLabel = 'Total Return';
-          bottomPillValue = totalReturnFormatted;
           bottomRightHtml = `<span class="my-pkg-days-pill completed">${completedTickSvg}<span>Completed</span></span>`;
+          progressRightText = '0 Day Left';
 
           if (wdState === 'pending') {
             withdrawBtnClass = 'pkg-withdraw-btn pending-wd';
@@ -6208,64 +6189,53 @@
             withdrawBtnIcon = '';
           }
         } else if (item.status === 'Failed') {
-          badgeClass = 'status-failed';
-          labelText = 'Package Rejected';
-          rightBadge = 'Failed';
-          rightPillClass = 'my-pkg-days-pill failed';
           completedDays = 0;
           progressPercent = 0;
           startDateLabel = 'Date:';
-          topRightHtml = `<span class="status-badge ${badgeClass}">${statusBadgeText}</span><span class="popular-return-tag">Total Return: <strong>₹${item.total}</strong></span>`;
-          bottomRightHtml = `<span class="${rightPillClass}">${rightBadge}</span>`;
+          bottomRightHtml = `<span class="my-pkg-days-pill failed">${failedIconSvg}<span>Failed</span></span>`;
+          progressRightText = `${totalTenure} ${totalTenure === 1 ? 'Day' : 'Days'} Left`;
           withdrawBtnClass = 'pkg-withdraw-btn locked';
           withdrawBtnLabel = 'Withdraw';
           withdrawBtnIcon = lockIconSvg;
         } else {
-          topRightHtml = `<span class="status-badge ${badgeClass}">${statusBadgeText}</span><span class="popular-return-tag">Total Return: <strong>₹${item.total}</strong></span>`;
-          bottomRightHtml = `<span class="${rightPillClass}">${rightBadge}</span>`;
+          completedDays = item.status === 'Running' ? Math.max(0, Math.min(totalTenure, totalTenure - daysLeft)) : 0;
+          progressPercent = Math.round((completedDays / totalTenure) * 100);
+          startDateLabel = item.status === 'Running' ? 'Start:' : 'Date:';
+          const leftDaysCount = item.status === 'Running' ? daysLeft : totalTenure;
+          bottomRightHtml = `<span class="my-pkg-days-pill">${runningIconSvg}<span>Running</span></span>`;
+          progressRightText = `${leftDaysCount} ${leftDaysCount === 1 ? 'Day' : 'Days'} Left`;
           withdrawBtnClass = 'pkg-withdraw-btn locked';
           withdrawBtnLabel = 'Withdraw';
           withdrawBtnIcon = lockIconSvg;
         }
 
-        const startDateBadgeHtml = showStartDateInPackageRow ? `
-          <div class="pkg-start-date">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-            <span>${startDateLabel} <strong>${startDateStr || (item.status === 'Pending' ? 'Waiting' : '-')}</strong></span>
+        const belowPackageRowHtml = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; padding-bottom:12px; border-bottom:1px dashed #cbd5e1;">
+            <span class="popular-return-tag">Daily rewards: <strong>${dailyText}</strong></span>
+            <span class="popular-return-tag">${startDateLabel} <strong>${startDateStr || '-'}</strong></span>
           </div>
-        ` : '';
-
-        const topRowStyle = isCompleted ? 'margin-bottom:10px;' : '';
+        `;
 
         return `
           <div class="popular-plan-card">
-            <div class="popular-plan-top" style="${topRowStyle}">
+            <div class="popular-plan-top" style="margin-bottom:10px;">
               <div class="popular-pkg-block">
                 <span class="popular-pkg-label">${labelText}</span>
                 <span class="popular-pkg-amount">₹${item.pkg}</span>
-                ${startDateBadgeHtml}
-              </div>
-              <div class="popular-badges-right">
-                ${topRightHtml}
               </div>
             </div>
             ${belowPackageRowHtml}
             <div class="popular-bottom-row">
               <div class="daily-inline-pill">
-                <span>${bottomPillLabel}</span>
-                <strong>${bottomPillValue}</strong>
+                <span>Total Reward</span>
+                <strong>${totalReturnFormatted}</strong>
               </div>
               ${bottomRightHtml}
             </div>
             <div class="pkg-progress-wrap">
               <div class="pkg-progress-meta">
                 <span>Progress (${completedDays}/${totalTenure} Days)</span>
-                <strong>${progressPercent}%</strong>
+                <strong>${progressRightText}</strong>
               </div>
               <div class="pkg-progress-track">
                 <div class="pkg-progress-fill" style="width: ${progressPercent}%;"></div>
