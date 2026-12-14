@@ -4,10 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#2563eb">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="EarnFlow">
   <title>EarnFlow - Smart Earning </title>
   <style>
@@ -39,7 +38,7 @@
     }
 
     body {
-      background-color: #e9eef5;
+      background-color: #2563eb;
       display: flex;
       justify-content: center;
       height: 100vh;
@@ -47,26 +46,16 @@
       overflow: hidden;
     }
 
-    /* Mobile Screen Container (Full Viewport Height Flex Layout) */
-    .app-container {
-      width: 100%;
-      max-width: 414px;
-      background-color: #f8fafc;
-      height: 100vh;
-      height: 100dvh;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      position: relative;
+    body.splash-done {
+      background-color: #e9eef5;
     }
 
-    /* ================= SPLASH SCREEN ================= */
+    /* ================= SPLASH SCREEN (IMMEDIATE FULL-SCREEN ON OPEN) ================= */
     .splash-screen {
-      position: absolute;
+      position: fixed;
       inset: 0;
       background: linear-gradient(160deg, #2563eb 0%, #1d4ed8 55%, #1e3a8a 100%);
-      z-index: 90;
+      z-index: 99999;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -169,6 +158,20 @@
         opacity: 1;
         transform: scale(1);
       }
+    }
+
+    /* Mobile Screen Container (Full Viewport Height Flex Layout) */
+    .app-container {
+      width: 100%;
+      max-width: 414px;
+      background-color: #f8fafc;
+      height: 100vh;
+      height: 100dvh;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
     }
 
     /* ================= BRAND LOGO & PWA INSTALL STYLES ================= */
@@ -2457,37 +2460,37 @@
 </head>
 <body>
 
-  <div class="app-container" id="appContainer">
-
-    <!-- ================= SPLASH SCREEN ================= -->
-    <div class="splash-screen" id="splashScreen" aria-hidden="false">
-      <div class="splash-logo-wrap">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="EarnFlow Logo">
-          <defs>
-            <linearGradient id="efSplashGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#3b82f6"/>
-              <stop offset="100%" stop-color="#1e40af"/>
-            </linearGradient>
-            <linearGradient id="efSplashGold" x1="18" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#fde047"/>
-              <stop offset="100%" stop-color="#f59e0b"/>
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="16" fill="url(#efSplashGrad)"/>
-          <circle cx="48" cy="16" r="10" fill="rgba(255,255,255,0.14)"/>
-          <path d="M18 45L29 34L36 40L48 25" stroke="url(#efSplashGold)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <polyline points="39 25 48 25 48 34" stroke="url(#efSplashGold)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18 19H31M18 24.5H31M26.5 19C28.5 19 29.8 20.5 29.8 22.8C29.8 25.3 27.9 27 25 27H19.5L26.5 34.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div class="splash-title">Earn<span>Flow</span></div>
-      <div class="splash-subtitle">Smart Daily Earning Platform</div>
-      <div class="splash-dots" aria-label="Loading">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
+  <!-- ================= SPLASH SCREEN (FIRST ELEMENT RENDERED) ================= -->
+  <div class="splash-screen" id="splashScreen" aria-hidden="false">
+    <div class="splash-logo-wrap">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="EarnFlow Logo">
+        <defs>
+          <linearGradient id="efSplashGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#3b82f6"/>
+            <stop offset="100%" stop-color="#1e40af"/>
+          </linearGradient>
+          <linearGradient id="efSplashGold" x1="18" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fde047"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="16" fill="url(#efSplashGrad)"/>
+        <circle cx="48" cy="16" r="10" fill="rgba(255,255,255,0.14)"/>
+        <path d="M18 45L29 34L36 40L48 25" stroke="url(#efSplashGold)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="39 25 48 25 48 34" stroke="url(#efSplashGold)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18 19H31M18 24.5H31M26.5 19C28.5 19 29.8 20.5 29.8 22.8C29.8 25.3 27.9 27 25 27H19.5L26.5 34.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
     </div>
+    <div class="splash-title">Earn<span>Flow</span></div>
+    <div class="splash-subtitle">Smart Daily Earning Platform</div>
+    <div class="splash-dots" aria-label="Loading">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="app-container" id="appContainer">
 
     <!-- ================= AUTHENTICATION FLOW (MOBILE -> PASSWORD / REGISTER) ================= -->
     <div class="auth-overlay" id="authOverlay">
@@ -3286,6 +3289,21 @@
   </nav>
 
   <script>
+    /* ================= SPLASH SCREEN HIDE CONTROLLER ================= */
+    function hideSplashScreen() {
+      const splash = document.getElementById('splashScreen');
+      document.body.classList.add('splash-done');
+      if (!splash || splash.classList.contains('hide')) return;
+      splash.classList.add('hide');
+      splash.setAttribute('aria-hidden', 'true');
+      setTimeout(() => {
+        splash.style.display = 'none';
+      }, 450);
+    }
+
+    // Ensure splash screen always hides smoothly after initial display
+    setTimeout(hideSplashScreen, 1800);
+
     /* ================= DISABLE ZOOM IN / ZOOM OUT PROTECTION ================= */
     (function disableAppZoom() {
       ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (evt) {
@@ -6227,17 +6245,6 @@
       btn.classList.remove('spin');
     }
 
-    /* ================= SPLASH SCREEN HIDE CONTROLLER ================= */
-    function hideSplashScreen() {
-      const splash = document.getElementById('splashScreen');
-      if (!splash || splash.classList.contains('hide')) return;
-      splash.classList.add('hide');
-      splash.setAttribute('aria-hidden', 'true');
-      setTimeout(() => {
-        splash.style.display = 'none';
-      }, 450);
-    }
-
     /* ================= INITIALIZE APP & AUTO-LOGIN CHECK ================= */
     function initApp() {
       setupPwaManifestAndIcons();
@@ -6261,9 +6268,6 @@
         renderMyPackages();
         renderAllPlans();
       }
-
-      // Hide splash screen smoothly after initial load
-      setTimeout(hideSplashScreen, 1800);
     }
 
     initApp();
