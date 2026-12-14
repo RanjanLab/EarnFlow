@@ -3600,6 +3600,7 @@
     }
 
     function setupPwaManifestAndIcons() {
+      const ver = 'v20261214_splash';
       const icon192 = generateBrandPngDataUrl(192);
       const icon512 = generateBrandPngDataUrl(512);
 
@@ -3616,9 +3617,9 @@
         document.head.appendChild(appleIcon);
       }
 
-      const startUrl = window.location.href.split('#')[0];
+      const startUrl = `${window.location.href.split('#')[0].split('?')[0]}?${ver}`;
       const isSystemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const systemThemeColor = isSystemDark ? '#121212' : '#ffffff';
+      const systemThemeColor = isSystemDark ? '#121212' : '#2563eb';
 
       const manifestData = {
         name: 'EarnFlow - Daily Earning App',
@@ -3626,7 +3627,7 @@
         description: 'Smart Daily Earning & Package Management App',
         start_url: startUrl,
         display: 'standalone',
-        background_color: systemThemeColor,
+        background_color: '#2563eb',
         theme_color: systemThemeColor,
         orientation: 'portrait',
         icons: [
@@ -3645,7 +3646,16 @@
       } catch (e) {}
 
       if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        if (window.caches && caches.keys) {
+          caches.keys().then(keys => {
+            keys.forEach(k => {
+              if (!k.includes(ver)) caches.delete(k).catch(() => {});
+            });
+          }).catch(() => {});
+        }
+        navigator.serviceWorker.register(`./sw.js?${ver}`, { updateViaCache: 'none' }).then(reg => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
       }
 
       updateInstallButtonsVisibility();
