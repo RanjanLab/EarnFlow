@@ -1,2 +1,0 @@
-# EarnFlow
-Best Earning Platform
