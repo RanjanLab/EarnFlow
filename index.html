@@ -58,6 +58,60 @@
       }
     }
 
+    /* ================= SHIMMER SKELETON LOADING STYLES ================= */
+    .shimmer-box {
+      position: relative;
+      overflow: hidden;
+      background-color: #e2e8f0;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .shimmer-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.72) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: shimmerSweep 1.25s infinite ease-in-out;
+    }
+
+    @keyframes shimmerSweep {
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    .shimmer-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+      margin-bottom: 14px;
+    }
+
+    .shimmer-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .shimmer-card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
     /* ================= SPLASH SCREEN (IMMEDIATE FULL-SCREEN ON OPEN) ================= */
     .splash-screen {
       position: fixed;
@@ -3413,6 +3467,7 @@
     let activeAuthMobile = '';
     let isAuthenticated = false;
     let isAdminAuthenticated = false;
+    let isHomeShimmerLoading = false;
     let currentUser = null;
     let incomingReferralCode = '';
     let deferredInstallPrompt = null;
@@ -3427,6 +3482,53 @@
     };
 
     const PAYMENT_MERCHANT_NAME = 'Ranjan Kumar';
+
+    /* ================= HOME WALLET & PACKAGE SHIMMER CONTROLLER ================= */
+    function setHomeShimmerLoading(loading) {
+      isHomeShimmerLoading = !!loading;
+      const balEl = document.getElementById('balanceAmount');
+      const headerNameEl = document.getElementById('headerUserName');
+      const popularHeader = document.getElementById('popularPlansHeader');
+      const plansList = document.getElementById('plansList');
+
+      if (isHomeShimmerLoading) {
+        if (headerNameEl && (!currentUser || !currentUser.name)) {
+          headerNameEl.innerHTML = `<span class="shimmer-box" style="width: 96px; height: 18px; border-radius: 6px; background-color: rgba(255,255,255,0.28); vertical-align: middle;"></span>`;
+        }
+        if (balEl) {
+          balEl.innerHTML = `<span class="shimmer-box" style="width: 138px; height: 30px; border-radius: 8px; vertical-align: middle;"></span>`;
+        }
+        if (popularHeader) {
+          popularHeader.style.display = 'block';
+        }
+        if (plansList) {
+          plansList.innerHTML = [1, 2, 3].map(() => `
+            <div class="shimmer-card">
+              <div class="shimmer-card-top">
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <span class="shimmer-box" style="width: 56px; height: 11px;"></span>
+                  <span class="shimmer-box" style="width: 92px; height: 24px;"></span>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+                  <span class="shimmer-box" style="width: 84px; height: 13px;"></span>
+                  <span class="shimmer-box" style="width: 110px; height: 13px;"></span>
+                </div>
+              </div>
+              <div class="shimmer-card-bottom">
+                <span class="shimmer-box" style="width: 148px; height: 36px; border-radius: 11px;"></span>
+                <span class="shimmer-box" style="width: 94px; height: 36px; border-radius: 11px;"></span>
+              </div>
+            </div>
+          `).join('');
+        }
+      } else {
+        if (headerNameEl && currentUser && currentUser.name) {
+          headerNameEl.textContent = currentUser.name;
+        }
+        updateWalletDisplay();
+        renderAllPlans();
+      }
+    }
 
     /* ================= PLAN ORDER HELPER (TOP / MIDDLE / BOTTOM) ================= */
     function loadSavedPlanOrder() {
@@ -4053,6 +4155,7 @@
         }
       }
 
+      isHomeShimmerLoading = false;
       updateWalletDisplay();
       renderAllPlans();
       renderMyPackages();
@@ -4208,8 +4311,10 @@
         return;
       }
 
-      applyUserDataFromServer(res);
       completeUserLogin();
+      setHomeShimmerLoading(true);
+      await new Promise(r => setTimeout(r, 320));
+      applyUserDataFromServer(res);
     }
 
     async function handleRegisterSubmit(event) {
@@ -4270,8 +4375,10 @@
         return;
       }
 
-      applyUserDataFromServer(res);
       completeUserLogin();
+      setHomeShimmerLoading(true);
+      await new Promise(r => setTimeout(r, 320));
+      applyUserDataFromServer(res);
     }
 
     function completeUserLogin() {
@@ -4303,6 +4410,7 @@
       clearUserSession();
       isAuthenticated = false;
       isAdminAuthenticated = false;
+      isHomeShimmerLoading = false;
       activeAuthMobile = '';
       currentUser = null;
       savedBankDetails = null;
@@ -4358,7 +4466,7 @@
       const wdBal = document.getElementById('withdrawAvailableBalance');
       const refBal = document.getElementById('referralEarningsText');
 
-      if (homeBal) homeBal.textContent = formatted;
+      if (homeBal && !isHomeShimmerLoading) homeBal.textContent = formatted;
       if (refBal) refBal.textContent = formattedRef;
       if (wdBal) {
         wdBal.textContent = withdrawMode === 'referral' ? formattedRef : formatted;
@@ -5569,6 +5677,8 @@
       const res = await callApi({ action: 'getUserData', mobile: currentUser.mobile }, false);
       if (res && res.success) {
         applyUserDataFromServer(res);
+      } else if (isHomeShimmerLoading) {
+        setHomeShimmerLoading(false);
       }
     }
 
@@ -5752,6 +5862,7 @@
 
     /* ================= ADMIN PLAN CRUD & POSITION ADJUST FUNCTIONS ================= */
     function renderAllPlans() {
+      if (isHomeShimmerLoading) return;
       renderHomePlans();
       renderAdminPlans();
     }
@@ -6256,9 +6367,12 @@
     async function refreshBalance(btn) {
       if (!currentUser || !currentUser.mobile) return;
       btn.classList.add('spin');
+      setHomeShimmerLoading(true);
       const res = await callApi({ action: 'getUserData', mobile: currentUser.mobile }, false);
       if (res.success) {
         applyUserDataFromServer(res);
+      } else {
+        setHomeShimmerLoading(false);
       }
       btn.classList.remove('spin');
     }
@@ -6269,16 +6383,22 @@
 
       const savedSession = loadSavedSession();
       if (savedSession && savedSession.user && savedSession.user.mobile) {
-        applyUserDataFromServer({
-          success: true,
-          user: savedSession.user,
-          plans: savedSession.plans,
-          myPackages: savedSession.myPackages,
-          transactions: savedSession.transactions,
-          settings: savedSession.settings
-        });
+        currentUser = savedSession.user;
+        document.getElementById('headerUserName').textContent = savedSession.user.name || 'User';
         completeUserLogin();
-        syncCurrentUserSilently();
+        setHomeShimmerLoading(true);
+
+        setTimeout(() => {
+          applyUserDataFromServer({
+            success: true,
+            user: savedSession.user,
+            plans: savedSession.plans,
+            myPackages: savedSession.myPackages,
+            transactions: savedSession.transactions,
+            settings: savedSession.settings
+          });
+          syncCurrentUserSilently();
+        }, 420);
       } else {
         window.history.replaceState({ view: 'auth' }, '', window.location.search + '#login');
         updateWalletDisplay();
