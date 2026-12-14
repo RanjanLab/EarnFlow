@@ -1014,9 +1014,9 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
       font-size: 12.5px;
       font-weight: 700;
       padding: 9px 13px;
@@ -1025,7 +1025,7 @@
       flex-shrink: 0;
     }
 
-    .my-pkg-days-pill.pending {
+    .my-pkg-days-pill.process {
       background: #fef3c7;
       color: #b45309;
       border-color: #fde68a;
@@ -6106,7 +6106,7 @@
       });
     }
 
-    /* ================= MY PACKAGES RENDER (UNIFIED COMPLETED-STYLE LAYOUT + RUNNING ICON + LEFT DAY) ================= */
+    /* ================= MY PACKAGES RENDER (PROCESS -> RUNNING -> COMPLETED) ================= */
     function renderMyPackages() {
       const myPackagesList = document.getElementById('myPackagesList');
       if (!myPackagesList) return;
@@ -6133,10 +6133,18 @@
         </svg>
       `;
 
-      const runningIconSvg = `
+      const processIconSvg = `
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"></circle>
           <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+      `;
+
+      const runningIconSvg = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <polyline points="1 20 1 14 7 14"></polyline>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
         </svg>
       `;
 
@@ -6155,6 +6163,7 @@
         const daysLeft = item.daysLeft !== undefined ? Math.max(0, Number(item.daysLeft)) : totalTenure;
         const startDateStr = getPackageStartDate(item);
         const isCompleted = item.status === 'Completed' || item.status === 'Withdrawn';
+        const isRunning = item.status === 'Running';
 
         let labelText = 'Package';
         let completedDays = 0;
@@ -6188,6 +6197,15 @@
             withdrawBtnLabel = 'Withdraw';
             withdrawBtnIcon = '';
           }
+        } else if (isRunning) {
+          completedDays = Math.max(0, Math.min(totalTenure, totalTenure - daysLeft));
+          progressPercent = Math.round((completedDays / totalTenure) * 100);
+          startDateLabel = 'Start:';
+          bottomRightHtml = `<span class="my-pkg-days-pill">${runningIconSvg}<span>Running</span></span>`;
+          progressRightText = `${daysLeft} ${daysLeft === 1 ? 'Day' : 'Days'} Left`;
+          withdrawBtnClass = 'pkg-withdraw-btn locked';
+          withdrawBtnLabel = 'Withdraw';
+          withdrawBtnIcon = lockIconSvg;
         } else if (item.status === 'Failed') {
           completedDays = 0;
           progressPercent = 0;
@@ -6198,12 +6216,12 @@
           withdrawBtnLabel = 'Withdraw';
           withdrawBtnIcon = lockIconSvg;
         } else {
-          completedDays = item.status === 'Running' ? Math.max(0, Math.min(totalTenure, totalTenure - daysLeft)) : 0;
-          progressPercent = Math.round((completedDays / totalTenure) * 100);
-          startDateLabel = item.status === 'Running' ? 'Start:' : 'Date:';
-          const leftDaysCount = item.status === 'Running' ? daysLeft : totalTenure;
-          bottomRightHtml = `<span class="my-pkg-days-pill">${runningIconSvg}<span>Running</span></span>`;
-          progressRightText = `${leftDaysCount} ${leftDaysCount === 1 ? 'Day' : 'Days'} Left`;
+          // Newly bought / Pending approval -> Process
+          completedDays = 0;
+          progressPercent = 0;
+          startDateLabel = 'Date:';
+          bottomRightHtml = `<span class="my-pkg-days-pill process">${processIconSvg}<span>Process</span></span>`;
+          progressRightText = `${totalTenure} ${totalTenure === 1 ? 'Day' : 'Days'} Left`;
           withdrawBtnClass = 'pkg-withdraw-btn locked';
           withdrawBtnLabel = 'Withdraw';
           withdrawBtnIcon = lockIconSvg;
