@@ -3057,14 +3057,12 @@
         <div class="sub-page-body">
           <div class="info-card">
             <div class="info-row"><span id="withdrawBalanceLabel">Available Balance</span><strong id="withdrawAvailableBalance">₹0.00</strong></div>
-            <div class="info-row"><span id="withdrawSourceLabel">Selected Package</span><strong id="withdrawPackageDisplay">-</strong></div>
-            <div class="info-row"><span>Withdrawal Limit</span><strong id="withdrawLimitDisplay">₹100 - ₹50,000</strong></div>
           </div>
 
           <div class="info-card">
             <form onsubmit="submitWithdraw(event)">
               <div class="form-group">
-                <label for="withdrawAmount" id="withdrawAmountLabel">Total Return Amount (Locked)</label>
+                <label for="withdrawAmount" id="withdrawAmountLabel">Total Return Amount</label>
                 <div class="locked-input-wrap">
                   <input
                     type="number"
@@ -4072,11 +4070,6 @@
         adminPassword: settingsObj.adminPassword !== undefined ? String(settingsObj.adminPassword).trim() : appSettings.adminPassword
       };
 
-      const limitEl = document.getElementById('withdrawLimitDisplay');
-      if (limitEl) {
-        limitEl.textContent = `₹${appSettings.minWithdrawal.toLocaleString('en-IN')} - ₹${appSettings.maxWithdrawal.toLocaleString('en-IN')}`;
-      }
-
       const chargeLabel = document.getElementById('wdChargeLabel');
       if (chargeLabel) {
         chargeLabel.textContent = `Withdrawal Charge (${appSettings.withdrawalCharge}%)`;
@@ -4920,16 +4913,12 @@
 
       const pageTitle = document.getElementById('withdrawPageTitle');
       const balLabel = document.getElementById('withdrawBalanceLabel');
-      const srcLabel = document.getElementById('withdrawSourceLabel');
-      const pkgDisplay = document.getElementById('withdrawPackageDisplay');
       const amtLabel = document.getElementById('withdrawAmountLabel');
       const amountInput = document.getElementById('withdrawAmount');
       const lockIcon = document.getElementById('withdrawAmountLockIcon');
 
       if (pageTitle) pageTitle.textContent = 'Withdraw Referral';
       if (balLabel) balLabel.textContent = 'Referral Earning Wallet';
-      if (srcLabel) srcLabel.textContent = 'Withdraw Source';
-      if (pkgDisplay) pkgDisplay.textContent = 'Referral Earnings';
       if (amtLabel) amtLabel.textContent = 'Withdrawal Amount (₹)';
 
       if (amountInput) {
@@ -5011,17 +5000,13 @@
 
       const pageTitle = document.getElementById('withdrawPageTitle');
       const balLabel = document.getElementById('withdrawBalanceLabel');
-      const srcLabel = document.getElementById('withdrawSourceLabel');
-      const pkgDisplay = document.getElementById('withdrawPackageDisplay');
       const amtLabel = document.getElementById('withdrawAmountLabel');
       const amountInput = document.getElementById('withdrawAmount');
       const lockIcon = document.getElementById('withdrawAmountLockIcon');
 
       if (pageTitle) pageTitle.textContent = 'Withdraw Funds';
       if (balLabel) balLabel.textContent = 'Available Balance';
-      if (srcLabel) srcLabel.textContent = 'Selected Package';
-      if (pkgDisplay) pkgDisplay.textContent = `₹${item.pkg} Plan (Return ₹${item.total})`;
-      if (amtLabel) amtLabel.textContent = 'Total Return Amount (Locked)';
+      if (amtLabel) amtLabel.textContent = 'Total Return Amount';
 
       if (amountInput) {
         amountInput.value = Number(item.total || 0);
