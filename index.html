@@ -1013,6 +1013,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 5px;
       background: #eff6ff;
       color: #1d4ed8;
       border: 1px solid #bfdbfe;
@@ -1031,9 +1032,9 @@
     }
 
     .my-pkg-days-pill.completed {
-      background: #dbeafe;
-      color: #1e40af;
-      border-color: #93c5fd;
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
     }
 
     .my-pkg-days-pill.failed {
@@ -6105,7 +6106,7 @@
       });
     }
 
-    /* ================= MY PACKAGES RENDER (PENDING: WITHDRAW PENDING | APPROVED: REMOVED FROM LIST) ================= */
+    /* ================= MY PACKAGES RENDER (DAILY EARNING BELOW PACKAGE ROW, DATE BESIDE DAILY EARNING ROW) ================= */
     function renderMyPackages() {
       const myPackagesList = document.getElementById('myPackagesList');
       if (!myPackagesList) return;
@@ -6126,19 +6127,35 @@
         </svg>
       `;
 
+      const completedTickSvg = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      `;
+
       myPackagesList.innerHTML = visiblePackages.map(({ item, idx, wdState }) => {
         const dailyText = formatDaily(item.total, item.tenure);
+        const totalReturnFormatted = formatINR(item.total);
         const totalTenure = Math.max(1, Number(item.tenure) || 1);
         const daysLeft = item.daysLeft !== undefined ? Math.max(0, Number(item.daysLeft)) : totalTenure;
         const startDateStr = getPackageStartDate(item);
+        const isCompleted = item.status === 'Completed' || item.status === 'Withdrawn';
 
         let badgeClass = 'status-pending';
+        let statusBadgeText = item.status;
         let labelText = 'Pending Approval';
         let rightBadge = `${totalTenure} Days`;
         let rightPillClass = 'my-pkg-days-pill pending';
         let completedDays = 0;
         let progressPercent = 0;
         let startDateLabel = 'Date:';
+
+        let showStartDateInPackageRow = true;
+        let belowPackageRowHtml = '';
+        let bottomPillLabel = 'Daily Earning';
+        let bottomPillValue = dailyText;
+        let topRightHtml = `<span class="status-badge ${badgeClass}">${statusBadgeText}</span><span class="popular-return-tag">Total Return: <strong>₹${item.total}</strong></span>`;
+        let bottomRightHtml = `<span class="${rightPillClass}">${rightBadge}</span>`;
 
         let withdrawBtnClass = 'pkg-withdraw-btn locked';
         let withdrawBtnLabel = 'Withdraw';
@@ -6152,17 +6169,29 @@
           completedDays = Math.max(0, Math.min(totalTenure, totalTenure - daysLeft));
           progressPercent = Math.round((completedDays / totalTenure) * 100);
           startDateLabel = 'Start:';
+          topRightHtml = `<span class="status-badge ${badgeClass}">${statusBadgeText}</span><span class="popular-return-tag">Total Return: <strong>₹${item.total}</strong></span>`;
+          bottomRightHtml = `<span class="${rightPillClass}">${rightBadge}</span>`;
           withdrawBtnClass = 'pkg-withdraw-btn locked';
           withdrawBtnLabel = 'Withdraw';
           withdrawBtnIcon = lockIconSvg;
-        } else if (item.status === 'Completed' || item.status === 'Withdrawn') {
-          badgeClass = 'status-credit';
-          labelText = 'Completed Package';
-          rightBadge = 'Completed';
-          rightPillClass = 'my-pkg-days-pill completed';
+        } else if (isCompleted) {
+          labelText = 'Package';
           completedDays = totalTenure;
           progressPercent = 100;
           startDateLabel = 'Start:';
+          showStartDateInPackageRow = false;
+
+          // Daily Earning directly below Package row, with Date beside it; Total Return in bottom pill; Completed + tick on bottom-right
+          topRightHtml = '';
+          belowPackageRowHtml = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; padding-bottom:12px; border-bottom:1px dashed #cbd5e1;">
+              <span class="popular-return-tag">Daily Earning: <strong>${dailyText}</strong></span>
+              <span class="popular-return-tag">${startDateLabel} <strong>${startDateStr || '-'}</strong></span>
+            </div>
+          `;
+          bottomPillLabel = 'Total Return';
+          bottomPillValue = totalReturnFormatted;
+          bottomRightHtml = `<span class="my-pkg-days-pill completed">${completedTickSvg}<span>Completed</span></span>`;
 
           if (wdState === 'pending') {
             withdrawBtnClass = 'pkg-withdraw-btn pending-wd';
@@ -6186,16 +6215,20 @@
           completedDays = 0;
           progressPercent = 0;
           startDateLabel = 'Date:';
+          topRightHtml = `<span class="status-badge ${badgeClass}">${statusBadgeText}</span><span class="popular-return-tag">Total Return: <strong>₹${item.total}</strong></span>`;
+          bottomRightHtml = `<span class="${rightPillClass}">${rightBadge}</span>`;
           withdrawBtnClass = 'pkg-withdraw-btn locked';
           withdrawBtnLabel = 'Withdraw';
           withdrawBtnIcon = lockIconSvg;
         } else {
+          topRightHtml = `<span class="status-badge ${badgeClass}">${statusBadgeText}</span><span class="popular-return-tag">Total Return: <strong>₹${item.total}</strong></span>`;
+          bottomRightHtml = `<span class="${rightPillClass}">${rightBadge}</span>`;
           withdrawBtnClass = 'pkg-withdraw-btn locked';
           withdrawBtnLabel = 'Withdraw';
           withdrawBtnIcon = lockIconSvg;
         }
 
-        const startDateBadgeHtml = `
+        const startDateBadgeHtml = showStartDateInPackageRow ? `
           <div class="pkg-start-date">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -6205,27 +6238,29 @@
             </svg>
             <span>${startDateLabel} <strong>${startDateStr || (item.status === 'Pending' ? 'Waiting' : '-')}</strong></span>
           </div>
-        `;
+        ` : '';
+
+        const topRowStyle = isCompleted ? 'margin-bottom:10px;' : '';
 
         return `
           <div class="popular-plan-card">
-            <div class="popular-plan-top">
+            <div class="popular-plan-top" style="${topRowStyle}">
               <div class="popular-pkg-block">
                 <span class="popular-pkg-label">${labelText}</span>
                 <span class="popular-pkg-amount">₹${item.pkg}</span>
                 ${startDateBadgeHtml}
               </div>
               <div class="popular-badges-right">
-                <span class="status-badge ${badgeClass}">${item.status}</span>
-                <span class="popular-return-tag">Total Return: <strong>₹${item.total}</strong></span>
+                ${topRightHtml}
               </div>
             </div>
+            ${belowPackageRowHtml}
             <div class="popular-bottom-row">
               <div class="daily-inline-pill">
-                <span>Daily Earning</span>
-                <strong>${dailyText}</strong>
+                <span>${bottomPillLabel}</span>
+                <strong>${bottomPillValue}</strong>
               </div>
-              <span class="${rightPillClass}">${rightBadge}</span>
+              ${bottomRightHtml}
             </div>
             <div class="pkg-progress-wrap">
               <div class="pkg-progress-meta">
