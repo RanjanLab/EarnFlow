@@ -58,6 +58,60 @@
       }
     }
 
+    /* ================= OFFLINE / ONLINE TOP STATUS BAR ================= */
+    .offline-top-alert {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      padding: 0 18px;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      transition: max-height 0.28s ease, opacity 0.25s ease, padding 0.28s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .offline-top-alert.active {
+      max-height: 76px;
+      opacity: 1;
+      padding: 11px 18px;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .offline-top-alert.reconnected {
+      max-height: 76px;
+      opacity: 1;
+      padding: 11px 18px;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .offline-alert-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .offline-alert-left svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      color: #fde047;
+    }
+
+    .offline-top-alert.reconnected .offline-alert-left svg {
+      color: #ffffff;
+    }
+
     /* ================= SHIMMER SKELETON LOADING STYLES ================= */
     .shimmer-box {
       position: relative;
@@ -606,16 +660,26 @@
       overflow: hidden;
     }
 
-    /* Fixed/Stable Top Header (Blue Theme) */
+    /* Fixed/Stable Top Header Wrapper (Expands smoothly when offline) */
+    .top-header-wrapper {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      flex-shrink: 0;
+      z-index: 20;
+      transition: padding-top 0.25s ease;
+    }
+
+    .top-header-wrapper.offline-expanded {
+      padding-top: 8px;
+    }
+
     .header {
       display: flex;
       align-items: center;
       gap: 15px;
       padding: 16px 20px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      background: transparent;
       color: #ffffff;
-      flex-shrink: 0;
-      z-index: 20;
     }
 
     .hamburger-btn {
@@ -2722,27 +2786,40 @@
 
     <!-- Main Content & Sub-Pages Viewport (Always above Bottom Nav) -->
     <div class="content-viewport">
-      <!-- Stable Top Header -->
-      <header class="header">
-        <button class="hamburger-btn" onclick="toggleMenu()" aria-label="Menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-        <div class="welcome-text">
-          <small>Welcome,</small>
-          <h2 id="headerUserName">User</h2>
+      <!-- Stable Top Header Wrapper (Expands + Shows Red/Green Status Strip) -->
+      <div class="top-header-wrapper" id="topHeaderWrapper">
+        <div class="offline-top-alert" id="offlineTopAlert" role="status" aria-live="polite">
+          <div class="offline-alert-left" id="offlineAlertContent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span id="offlineAlertText">No internet. Turn on data or Wi-Fi.</span>
+          </div>
         </div>
-        <button type="button" class="header-share-btn" onclick="shareAppLink()" aria-label="Share App" title="Share App">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="18" cy="5" r="3"></circle>
-            <circle cx="6" cy="12" r="3"></circle>
-            <circle cx="18" cy="19" r="3"></circle>
-            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-          </svg>
-        </button>
-      </header>
+
+        <header class="header">
+          <button class="hamburger-btn" onclick="toggleMenu()" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="welcome-text">
+            <small>Welcome,</small>
+            <h2 id="headerUserName">User</h2>
+          </div>
+          <button type="button" class="header-share-btn" onclick="shareAppLink()" aria-label="Share App" title="Share App">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+          </button>
+        </header>
+      </div>
 
       <!-- Stable Balance Card Section -->
       <div class="balance-section">
@@ -3467,6 +3544,8 @@
     let isAuthenticated = false;
     let isAdminAuthenticated = false;
     let isHomeShimmerLoading = false;
+    let wasOfflineBefore = false;
+    let reconnectHideTimer = null;
     let currentUser = null;
     let incomingReferralCode = '';
     let deferredInstallPrompt = null;
@@ -3481,6 +3560,120 @@
     };
 
     const PAYMENT_MERCHANT_NAME = 'Ranjan Kumar';
+
+    /* ================= RED / GREEN TOP STATUS STRIP & AUTO-SYNC ================= */
+    function renderOfflineStrip() {
+      const wrapper = document.getElementById('topHeaderWrapper');
+      const alertBox = document.getElementById('offlineTopAlert');
+      const alertContent = document.getElementById('offlineAlertContent');
+
+      if (reconnectHideTimer) {
+        clearTimeout(reconnectHideTimer);
+        reconnectHideTimer = null;
+      }
+
+      if (wrapper) {
+        wrapper.classList.add('offline-expanded');
+      }
+      if (alertBox) {
+        alertBox.classList.remove('reconnected');
+        alertBox.classList.add('active');
+      }
+      if (alertContent) {
+        alertContent.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>No internet. Turn on data or Wi-Fi.</span>
+        `;
+      }
+      wasOfflineBefore = true;
+    }
+
+    function showReconnectedAndHideStrip() {
+      const wrapper = document.getElementById('topHeaderWrapper');
+      const alertBox = document.getElementById('offlineTopAlert');
+      const alertContent = document.getElementById('offlineAlertContent');
+
+      if (!wasOfflineBefore) {
+        if (wrapper) wrapper.classList.remove('offline-expanded');
+        if (alertBox) {
+          alertBox.classList.remove('active');
+          alertBox.classList.remove('reconnected');
+        }
+        return;
+      }
+
+      wasOfflineBefore = false;
+      if (wrapper) wrapper.classList.add('offline-expanded');
+      if (alertBox) {
+        alertBox.classList.remove('active');
+        alertBox.classList.add('reconnected');
+      }
+      if (alertContent) {
+        alertContent.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Internet Connected</span>
+        `;
+      }
+
+      if (reconnectHideTimer) clearTimeout(reconnectHideTimer);
+      reconnectHideTimer = setTimeout(() => {
+        if (alertBox) {
+          alertBox.style.transition = 'none';
+          alertBox.classList.remove('reconnected');
+          alertBox.classList.remove('active');
+          void alertBox.offsetWidth;
+          alertBox.style.transition = '';
+        }
+        if (wrapper) {
+          wrapper.classList.remove('offline-expanded');
+        }
+      }, 1800);
+    }
+
+    async function connectAndUpdateNow() {
+      if (navigator.onLine === false) {
+        renderOfflineStrip();
+        return;
+      }
+
+      showReconnectedAndHideStrip();
+
+      if (currentUser && currentUser.mobile) {
+        const res = await callApi({ action: 'getUserData', mobile: currentUser.mobile }, false);
+        if (res && res.success) {
+          applyUserDataFromServer(res);
+          return;
+        }
+        if (navigator.onLine === false) {
+          renderOfflineStrip();
+        }
+      } else {
+        const res = await callApi({ action: 'getPublicData' }, false);
+        if (res && res.success) {
+          if (Array.isArray(res.plans)) {
+            plansData = applySavedPlanOrder(res.plans);
+          }
+          if (res.settings) {
+            applySettingsFromServer(res.settings);
+          }
+          renderAllPlans();
+        }
+      }
+    }
+
+    window.addEventListener('online', function () {
+      connectAndUpdateNow();
+    });
+
+    window.addEventListener('offline', function () {
+      renderOfflineStrip();
+    });
 
     /* ================= HOME WALLET & PACKAGE SHIMMER CONTROLLER ================= */
     function setHomeShimmerLoading(loading) {
@@ -4005,6 +4198,11 @@
     }
 
     async function callApi(payload, showLoader = true, loaderText = 'Please wait...') {
+      if (navigator.onLine === false) {
+        renderOfflineStrip();
+        return { success: false, offline: true, message: 'No internet. Turn on data or Wi-Fi.' };
+      }
+
       if (showLoader) setLoading(true, loaderText);
       try {
         const res = await fetch(SCRIPT_URL, {
@@ -4014,8 +4212,12 @@
           redirect: 'follow'
         });
         const text = await res.text();
+        showReconnectedAndHideStrip();
         return JSON.parse(text);
       } catch (err) {
+        if (navigator.onLine === false) {
+          renderOfflineStrip();
+        }
         return { success: false, message: 'Connection error. Check your internet and try again.' };
       } finally {
         if (showLoader) setLoading(false);
@@ -5663,8 +5865,13 @@
       const res = await callApi({ action: 'getUserData', mobile: currentUser.mobile }, false);
       if (res && res.success) {
         applyUserDataFromServer(res);
-      } else if (isHomeShimmerLoading) {
-        setHomeShimmerLoading(false);
+      } else {
+        if (navigator.onLine === false) {
+          renderOfflineStrip();
+        }
+        if (isHomeShimmerLoading) {
+          setHomeShimmerLoading(false);
+        }
       }
     }
 
@@ -6385,9 +6592,13 @@
       btn.classList.remove('spin');
     }
 
-    /* ================= INITIALIZE APP & AUTO-LOGIN CHECK ================= */
+    /* ================= INITIALIZE APP, INTERNET CONNECT & AUTO-LOGIN CHECK ================= */
     function initApp() {
       setupPwaManifestAndIcons();
+
+      if (navigator.onLine === false) {
+        renderOfflineStrip();
+      }
 
       const savedSession = loadSavedSession();
       if (savedSession && savedSession.user && savedSession.user.mobile) {
@@ -6413,6 +6624,7 @@
         renderTransactionsList();
         renderMyPackages();
         renderAllPlans();
+        connectAndUpdateNow();
       }
     }
 
