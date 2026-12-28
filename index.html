@@ -4,8 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#ffffff" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="EarnFlow" />
+  <link id="manifestLink" rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2315803d'/%3E%3Cpath d='M16 26l14-12 10 10' fill='none' stroke='%23dcfce7' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 26l12-10 11 10z' fill='%2386efac' stroke='%23dcfce7' stroke-width='2' stroke-linejoin='round'/%3E%3Crect x='11' y='24' width='42' height='28' rx='7' fill='%23ffffff'/%3E%3Cpath d='M42 33h11v10H42a5 5 0 0 1 0-10z' fill='%2314532d'/%3E%3Ccircle cx='44.5' cy='38' r='2.5' fill='%23ffffff'/%3E%3C/svg%3E" />
   <title>EarnFlow</title>
   <style>
@@ -80,7 +83,7 @@
 
     /* Install Banner */
     #installBanner {
-      display: none; position: fixed; left: 12px; right: 12px; bottom: 14px; z-index: 500;
+      display: none; position: fixed; left: 12px; right: 12px; bottom: 82px; z-index: 500;
       background: #fff; border: 1px solid var(--border); border-radius: 16px;
       padding: 12px 14px; box-shadow: 0 12px 30px rgba(15,23,42,.12);
       align-items: center; justify-content: space-between; gap: 10px;
@@ -141,7 +144,7 @@
     }
 
     .content {
-      flex: 1; overflow-y: auto; padding: 16px; padding-bottom: 96px;
+      flex: 1; overflow-y: auto; padding: 16px; padding-bottom: 106px;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -160,6 +163,33 @@
     }
     #view-home .content {
       padding-top: 8px;
+    }
+
+    /* Bottom Navigation Bar (White) */
+    #bottomNav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 450;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 -6px 20px rgba(15,23,42,.05);
+    }
+    #bottomNav.show { display: grid; }
+    .bnav-btn {
+      border: none; background: transparent; color: var(--muted);
+      border-radius: 12px; padding: 6px 4px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 11px; font-weight: 700; transition: color .15s, background .15s;
+    }
+    .bnav-btn svg {
+      width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.1;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .bnav-btn.active {
+      color: var(--primary-mid);
+      background: var(--primary-soft);
     }
 
     /* Full-Page Auth Steps */
@@ -441,6 +471,26 @@
       <button class="btn btn-logout-red" onclick="confirmLogout()">Logout</button>
     </div>
   </aside>
+
+  <!-- Bottom Navigation Bar -->
+  <nav id="bottomNav" aria-label="Bottom Navigation">
+    <button class="bnav-btn active" data-bnav="home" onclick="go('home')">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="bnav-btn" data-bnav="referral" onclick="go('referral')">
+      <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      <span>Refer</span>
+    </button>
+    <button class="bnav-btn" data-bnav="history" onclick="go('history')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/></svg>
+      <span>Transaction</span>
+    </button>
+    <button class="bnav-btn" data-bnav="profile" onclick="go('profile')">
+      <svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
 
   <!-- Custom Alert Modal -->
   <div id="modalBackdrop">
@@ -903,29 +953,100 @@
     };
 
     (function setupPWA() {
-      const iconSvg = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512"><rect width="512" height="512" rx="124" fill="#15803d"/><path d="M128 208l112-96 80 80" fill="none" stroke="#dcfce7" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 208l96-80 88 80z" fill="#86efac" stroke="#dcfce7" stroke-width="16" stroke-linejoin="round"/><rect x="88" y="192" width="336" height="224" rx="56" fill="#ffffff"/><path d="M336 264h88v80h-88a40 40 0 0 1 0-80z" fill="#14532d"/><circle cx="356" cy="304" r="20" fill="#ffffff"/></svg>');
-      const manifest = {
-        name: 'EarnFlow',
-        short_name: 'EarnFlow',
-        start_url: './',
-        display: 'standalone',
-        background_color: '#ffffff',
-        theme_color: '#ffffff',
-        icons: [{ src: 'data:image/svg+xml,' + iconSvg, sizes: '512x512', type: 'image/svg+xml' }]
-      };
-      const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-      const link = document.createElement('link');
-      link.rel = 'manifest';
-      link.href = URL.createObjectURL(mBlob);
-      document.head.appendChild(link);
+      const makePngIcon = (size) => {
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d');
+        const r = Math.round(size * 0.22);
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#16a34a');
+        grad.addColorStop(1, '#14532d');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, size, size, r);
+        ctx.fill();
 
-      if ('serviceWorker' in navigator) {
+        const s = size / 24;
+        ctx.strokeStyle = '#dcfce7';
+        ctx.lineWidth = Math.max(2, 2 * s);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(5 * s, 9.5 * s);
+        ctx.lineTo(11 * s, 4.5 * s);
+        ctx.lineTo(15 * s, 8.5 * s);
+        ctx.stroke();
+
+        ctx.fillStyle = '#86efac';
+        ctx.lineWidth = Math.max(1, 1.2 * s);
+        ctx.beginPath();
+        ctx.moveTo(8.5 * s, 9.5 * s);
+        ctx.lineTo(13.5 * s, 5.5 * s);
+        ctx.lineTo(17.5 * s, 9.5 * s);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect(3 * s, 8.5 * s, 18 * s, 12 * s, 3 * s);
+        ctx.fill();
+
+        ctx.fillStyle = '#14532d';
+        ctx.beginPath();
+        ctx.roundRect(16 * s, 12.5 * s, 5 * s, 4 * s, 2 * s);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(17 * s, 14.5 * s, 1 * s, 0, Math.PI * 2);
+        ctx.fill();
+
+        return c.toDataURL('image/png');
+      };
+
+      const isSecureWeb = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if (isSecureWeb && !location.pathname.endsWith('/')) {
+        const icon192 = makePngIcon(192);
+        const icon512 = makePngIcon(512);
+        const baseScope = location.pathname.replace(/[^/]*$/, '') || '/';
+        const manifest = {
+          id: baseScope,
+          name: 'EarnFlow',
+          short_name: 'EarnFlow',
+          start_url: location.pathname,
+          scope: baseScope,
+          display: 'standalone',
+          background_color: '#ffffff',
+          theme_color: '#ffffff',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          ]
+        };
+        const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.getElementById('manifestLink') || document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(mBlob);
+        if (!link.parentNode) document.head.appendChild(link);
+      }
+
+      if (isSecureWeb && 'serviceWorker' in navigator) {
         const swCode = `
-          self.addEventListener('install', e => self.skipWaiting());
-          self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+          const CACHE = 'earnflow-v1';
+          self.addEventListener('install', e => {
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', e => {
+            e.waitUntil(self.clients.claim());
+          });
           self.addEventListener('fetch', e => {
             if (e.request.method !== 'GET') return;
-            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+            e.respondWith(
+              fetch(e.request).catch(() => caches.match(e.request))
+            );
           });
         `;
         const swBlob = new Blob([swCode], { type: 'application/javascript' });
@@ -941,7 +1062,10 @@
       }
     });
     document.getElementById('installBtn').onclick = async () => {
-      if (!state.deferredInstall) return;
+      if (!state.deferredInstall) {
+        showAlert('Install Info', 'Open this page over HTTPS (such as GitHub Pages) in Chrome, then tap Menu -> Install app to add EarnFlow to your App List.');
+        return;
+      }
       state.deferredInstall.prompt();
       await state.deferredInstall.userChoice;
       state.deferredInstall = null;
@@ -1008,8 +1132,19 @@
       if (meta) meta.setAttribute('content', '#ffffff');
     }
 
+    function syncBottomNav(viewName) {
+      const bnav = document.getElementById('bottomNav');
+      const appViews = ['home', 'referral', 'history', 'profile', 'activate', 'withdraw'];
+      const isAppView = Boolean(state.user) && appViews.includes(viewName);
+      bnav.classList.toggle('show', isAppView);
+      document.querySelectorAll('#bottomNav .bnav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bnav === viewName);
+      });
+    }
+
     function activateView(name) {
       syncThemeColor();
+      syncBottomNav(name);
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       const target = document.getElementById('view-' + name);
       if (target) target.classList.add('active');
@@ -1021,6 +1156,7 @@
           renderHome();
           refreshDashboard(false);
         } else {
+          syncBottomNav('auth-phone');
           activateView('auth-phone');
         }
       }
