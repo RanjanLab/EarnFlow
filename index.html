@@ -1007,15 +1007,16 @@
       };
 
       const isSecureWeb = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-      if (isSecureWeb && !location.pathname.endsWith('/')) {
+      if (isSecureWeb) {
         const icon192 = makePngIcon(192);
         const icon512 = makePngIcon(512);
         const baseScope = location.pathname.replace(/[^/]*$/, '') || '/';
+        const startUrl = location.pathname || './';
         const manifest = {
           id: baseScope,
           name: 'EarnFlow',
           short_name: 'EarnFlow',
-          start_url: location.pathname,
+          start_url: startUrl,
           scope: baseScope,
           display: 'standalone',
           background_color: '#ffffff',
@@ -1560,8 +1561,7 @@
         try {
           await navigator.share({
             title: 'EarnFlow Invite',
-            text: message,
-            url: link
+            text: message
           });
           return;
         } catch (err) {
