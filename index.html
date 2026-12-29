@@ -40,7 +40,6 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       overflow: hidden;
     }
-    /* Splash */
     #splash {
       position: fixed; inset: 0; background: #fff; z-index: 9999;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
@@ -68,8 +67,6 @@
       0%, 80%, 100% { transform: scale(.55); opacity: .4; }
       40% { transform: scale(1.1); opacity: 1; }
     }
-
-    /* Single Global Processing Overlay */
     #busyBackdrop {
       position: fixed; inset: 0; background: rgba(15,23,42,.26); backdrop-filter: blur(3px);
       z-index: 950; display: none; align-items: center; justify-content: center; padding: 20px;
@@ -85,8 +82,6 @@
       border-radius: 50%; animation: spin .75s linear infinite; flex-shrink: 0;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Install Banner */
     #installBanner {
       display: none; position: fixed; left: 12px; right: 12px; bottom: 82px; z-index: 500;
       background: #fff; border: 1px solid var(--border); border-radius: 16px;
@@ -94,8 +89,6 @@
       align-items: center; justify-content: space-between; gap: 10px;
     }
     #installBanner.show { display: flex; }
-
-    /* Views */
     .view {
       position: fixed; inset: 0; display: none; flex-direction: column;
       background: #ffffff; overflow: hidden;
@@ -103,57 +96,32 @@
       padding-bottom: env(safe-area-inset-bottom);
     }
     .view.active { display: flex; }
-
-    /* Headers */
     .header {
       height: 58px; padding: 0 16px; background: rgba(255,255,255,.96);
       border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
     }
-    #view-home .header {
-      background: transparent;
-      border-bottom: none;
-      color: #ffffff;
-    }
-    #view-home .icon-btn {
-      background: rgba(255,255,255,.14);
-      border-color: rgba(255,255,255,.26);
-      color: #ffffff;
-    }
-    #view-home .icon-btn:active {
-      background: rgba(255,255,255,.24);
-    }
-    #view-home .user-name-bold {
-      color: #ffffff;
-    }
+    #view-home .header { background: transparent; border-bottom: none; color: #ffffff; }
+    #view-home .icon-btn { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.26); color: #ffffff; }
+    #view-home .icon-btn:active { background: rgba(255,255,255,.24); }
+    #view-home .user-name-bold { color: #ffffff; }
     .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .icon-btn {
       width: 38px; height: 38px; border: 1px solid var(--border); border-radius: 12px;
       background: #fff; color: var(--text); font-size: 18px; cursor: pointer;
-      display: grid; place-items: center; flex-shrink: 0; transition: background .15s, border-color .15s;
+      display: grid; place-items: center; flex-shrink: 0;
     }
-    .icon-btn:active { background: var(--surface); border-color: #cbd5e1; }
     .icon-btn svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .icon-btn.spinning svg { animation: spin .75s linear infinite; }
     .back-btn {
       width: 36px; height: 36px; border: none; border-radius: 12px;
       background: var(--surface); color: var(--text); cursor: pointer;
-      display: grid; place-items: center; flex-shrink: 0; transition: background .15s, color .15s;
+      display: grid; place-items: center; flex-shrink: 0;
     }
-    .back-btn:active { background: #e2e8f0; color: var(--primary-mid); }
     .back-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .header-title { font-size: 17px; font-weight: 700; margin: 0; color: var(--text); }
-    .user-name-bold {
-      font-size: 17px; font-weight: 800; color: var(--text);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-
-    .content {
-      flex: 1; overflow-y: auto; padding: 16px; padding-bottom: 106px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    /* Deep Green Top Backdrop extending inside Home view (keeps status & bottom bars white) */
+    .user-name-bold { font-size: 17px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .content { flex: 1; overflow-y: auto; padding: 16px; padding-bottom: 106px; -webkit-overflow-scrolling: touch; }
     #view-home {
       background: linear-gradient(
         to bottom,
@@ -166,19 +134,12 @@
         var(--bg) 100%
       );
     }
-    #view-home .content {
-      padding-top: 8px;
-    }
-
-    /* Bottom Navigation Bar (White) */
+    #view-home .content { padding-top: 8px; }
     #bottomNav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 450;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
+      background: #ffffff; border-top: 1px solid var(--border);
       padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-      display: none;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      display: none; grid-template-columns: repeat(4, 1fr); gap: 4px;
       box-shadow: 0 -6px 20px rgba(15,23,42,.05);
     }
     #bottomNav.show { display: grid; }
@@ -186,377 +147,113 @@
       border: none; background: transparent; color: var(--text);
       border-radius: 12px; padding: 6px 4px; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      font-size: 11px; font-weight: 700; transition: color .15s, background .15s;
+      font-size: 11px; font-weight: 700;
     }
-    .bnav-btn svg {
-      width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.1;
-      fill: none; stroke-linecap: round; stroke-linejoin: round;
-    }
-    .bnav-btn.active {
-      color: var(--primary-mid);
-      background: var(--primary-soft);
-    }
-
-    /* Full-Page Auth Steps */
-    .auth-wrap {
-      flex: 1; display: flex; flex-direction: column; padding: 22px 20px 18px;
-      overflow-y: auto;
-    }
+    .bnav-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.1; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .bnav-btn.active { color: var(--primary-mid); background: var(--primary-soft); }
+    .auth-wrap { flex: 1; display: flex; flex-direction: column; padding: 22px 20px 18px; overflow-y: auto; }
     .auth-brand { margin-bottom: 18px; }
     .auth-heading { font-size: 24px; font-weight: 800; margin: 0 0 6px; color: var(--text); letter-spacing: -0.3px; }
     .auth-sub { color: var(--text); font-size: 14px; margin: 0 0 14px; line-height: 1.45; }
     .field-stack { display: flex; flex-direction: column; gap: 14px; }
-
-    /* Top Google Auth Card on Registration */
-    .reg-google-top {
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: var(--card-shadow);
-      margin-bottom: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .manual-section-heading {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-      margin: 0 0 2px;
-      padding: 0 2px;
-    }
-    .btn-google {
-      background: #ffffff;
-      color: var(--text);
-      border: none;
-      border-radius: 14px;
-      box-shadow: var(--card-shadow);
-    }
-    .btn-google:active {
-      box-shadow: var(--card-shadow-hover);
-    }
-    .google-g-icon {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-      display: block;
-    }
-    .google-status-note {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary-mid);
-      min-height: 16px;
-    }
-
-    /* Shadow-Only White Field Card */
+    .reg-google-top { background: #ffffff; border-radius: 18px; padding: 14px; box-shadow: var(--card-shadow); margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .manual-section-heading { font-size: 15px; font-weight: 800; color: var(--text); margin: 0 0 2px; padding: 0 2px; }
+    .btn-google { background: #ffffff; color: var(--text); border: none; border-radius: 14px; box-shadow: var(--card-shadow); }
+    .google-g-icon { width: 20px; height: 20px; flex-shrink: 0; display: block; }
+    .google-status-note { text-align: center; font-size: 12px; font-weight: 700; color: var(--primary-mid); min-height: 16px; }
     .field-card {
-      background: #ffffff;
-      border: none;
-      border-radius: 16px;
-      padding: 12px;
-      box-shadow: var(--card-shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: box-shadow .18s ease;
+      background: #ffffff; border: none; border-radius: 16px; padding: 12px;
+      box-shadow: var(--card-shadow); display: flex; flex-direction: column; gap: 8px;
     }
-    .field-card:focus-within, .field-card.focused {
-      background: #ffffff;
-      box-shadow: var(--card-shadow-hover);
-    }
-    .field-card label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--text);
-      text-transform: uppercase;
-      letter-spacing: .45px;
-      padding: 0 2px;
-      margin: 0;
-    }
+    .field-card:focus-within, .field-card.focused { box-shadow: var(--card-shadow-hover); }
+    .field-card label { display: block; font-size: 11px; font-weight: 800; color: var(--text); text-transform: uppercase; letter-spacing: .45px; padding: 0 2px; margin: 0; }
     .field-card input {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      outline: none;
-      background: #f8fafc;
-      padding: 11px 13px;
-      font-size: 16px;
-      color: var(--text);
-      font-weight: 600;
+      width: 100%; border: none; border-radius: 12px; outline: none; background: #f8fafc;
+      padding: 11px 13px; font-size: 16px; color: var(--text); font-weight: 600;
       box-shadow: inset 0 1px 3px rgba(15,23,42,.06);
-      transition: background .18s ease;
     }
     .field-card input::placeholder { color: #64748b; }
-    .field-card input:focus {
-      background: #ffffff;
-    }
-    .auth-footer {
-      margin-top: auto; background: #fff; padding: 14px 0 4px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-
-    /* Action Buttons */
+    .field-card input:focus { background: #ffffff; }
+    .auth-footer { margin-top: auto; background: #fff; padding: 14px 0 4px; display: flex; flex-direction: column; gap: 10px; }
     .btn {
       width: 100%; height: 48px; border: none; border-radius: 14px;
       font-size: 15px; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      transition: transform .08s ease, opacity .15s ease, background .15s ease;
     }
     .btn:active { transform: scale(.985); }
     .btn:disabled { opacity: .6; cursor: not-allowed; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%);
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(20,83,45,.26);
-    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%); color: #ffffff; box-shadow: 0 8px 20px rgba(20,83,45,.26); }
     .btn-outline { background: #fff; color: var(--text); border: none; box-shadow: var(--card-shadow); }
-    .btn-withdraw-green {
-      background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 16px;
-      box-shadow: 0 8px 20px rgba(20,83,45,.26);
-    }
-    .btn-withdraw-green:active {
-      background: var(--primary-dark);
-    }
-    .btn-withdraw-green svg {
-      width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.2;
-      fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
-    }
-    .btn-logout-red {
-      background: linear-gradient(135deg, var(--danger) 0%, var(--danger-deep) 100%);
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 8px 18px rgba(153,27,27,.22);
-    }
-    .btn-active-pkg {
-      background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 16px;
-      box-shadow: 0 8px 20px rgba(20,83,45,.26);
-    }
-    .status-dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: #86efac;
-      box-shadow: 0 0 0 3px rgba(134,239,172,.28);
-      flex-shrink: 0;
-    }
-    .btn-danger {
-      background: linear-gradient(135deg, var(--danger) 0%, var(--danger-deep) 100%);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(153,27,27,.22);
-    }
+    .btn-withdraw-green { background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%); color: #ffffff; border: none; border-radius: 16px; box-shadow: 0 8px 20px rgba(20,83,45,.26); }
+    .btn-withdraw-green svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .btn-logout-red { background: linear-gradient(135deg, var(--danger) 0%, var(--danger-deep) 100%); color: #ffffff; border: none; box-shadow: 0 8px 18px rgba(153,27,27,.22); }
+    .btn-active-pkg { background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%); color: #ffffff; border: none; border-radius: 16px; box-shadow: 0 8px 20px rgba(20,83,45,.26); }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #86efac; box-shadow: 0 0 0 3px rgba(134,239,172,.28); flex-shrink: 0; }
+    .btn-danger { background: linear-gradient(135deg, var(--danger) 0%, var(--danger-deep) 100%); color: #fff; box-shadow: 0 6px 16px rgba(153,27,27,.22); }
     .btn-sm { height: 36px; font-size: 13px; padding: 0 12px; width: auto; border-radius: 10px; }
-
-    /* Shadow-Only White Balance Card */
-    .wallet-card {
-      position: relative;
-      z-index: 2;
-      background: #ffffff;
-      border: none;
-      border-radius: 22px;
-      padding: 20px;
-      margin-bottom: 14px;
-      box-shadow: var(--card-shadow-hover);
-    }
-    .wallet-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .wallet-pill {
-      font-size: 11px; font-weight: 800; color: var(--text);
-      background: #f8fafc; border: none;
-      padding: 4px 10px; border-radius: 99px;
-      box-shadow: 0 2px 6px rgba(15,23,42,.06);
-    }
+    .wallet-card { position: relative; z-index: 2; background: #ffffff; border: none; border-radius: 22px; padding: 20px; margin-bottom: 14px; box-shadow: var(--card-shadow-hover); }
+    .wallet-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .wallet-pill { font-size: 11px; font-weight: 800; color: var(--text); background: #f8fafc; border: none; padding: 4px 10px; border-radius: 99px; box-shadow: 0 2px 6px rgba(15,23,42,.06); }
     .wallet-label { font-size: 12px; color: var(--text); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
-    .wallet-bal {
-      font-size: 36px; font-weight: 900; color: var(--text);
-      margin: 6px 0 14px; letter-spacing: -0.8px; font-variant-numeric: tabular-nums;
-    }
-
-    .surface-card {
-      background: #ffffff; border: none; border-radius: 20px;
-      padding: 16px; margin-bottom: 14px;
-      box-shadow: var(--card-shadow);
-      color: var(--text);
-    }
-
-    /* Soft Light Theme-Matched Referral Banner */
+    .wallet-bal { font-size: 36px; font-weight: 900; color: var(--text); margin: 6px 0 14px; letter-spacing: -0.8px; font-variant-numeric: tabular-nums; }
+    .surface-card { background: #ffffff; border: none; border-radius: 20px; padding: 16px; margin-bottom: 14px; box-shadow: var(--card-shadow); color: var(--text); }
     .ref-banner {
-      width: 100%;
-      text-align: left;
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 88% 18%, rgba(34, 197, 94, 0.16), transparent 48%),
-        linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-      border: 1px solid rgba(21, 128, 61, 0.18);
-      border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      width: 100%; text-align: left; position: relative; overflow: hidden;
+      background: radial-gradient(circle at 88% 18%, rgba(34, 197, 94, 0.16), transparent 48%), linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border: 1px solid rgba(21, 128, 61, 0.18); border-radius: 22px; padding: 18px; margin-bottom: 14px;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px;
       box-shadow: 0 12px 28px rgba(21, 128, 61, 0.12), 0 3px 8px rgba(15, 23, 42, 0.04);
-      transition: transform .12s ease, box-shadow .15s ease;
-    }
-    .ref-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, rgba(255,255,255,.45) 0%, transparent 55%);
-      pointer-events: none;
-    }
-    .ref-banner:active {
-      transform: scale(.985);
-      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.14);
     }
     .ref-banner > div { position: relative; z-index: 1; }
     .ref-banner-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .ref-banner-kicker {
-      font-size: 11px; font-weight: 900; color: var(--primary-dark);
-      text-transform: uppercase; letter-spacing: .6px;
-    }
-    .ref-reward-pill {
-      font-size: 11px; font-weight: 800; color: var(--primary-dark);
-      background: #ffffff;
-      padding: 3px 10px; border-radius: 99px;
-      box-shadow: 0 3px 8px rgba(20, 83, 45, 0.12);
-    }
+    .ref-banner-kicker { font-size: 11px; font-weight: 900; color: var(--primary-dark); text-transform: uppercase; letter-spacing: .6px; }
+    .ref-reward-pill { font-size: 11px; font-weight: 800; color: var(--primary-dark); background: #ffffff; padding: 3px 10px; border-radius: 99px; box-shadow: 0 3px 8px rgba(20, 83, 45, 0.12); }
     .ref-banner-title { font-size: 18px; font-weight: 900; color: var(--text); margin: 6px 0 4px; letter-spacing: -0.25px; }
     .ref-banner-sub { font-size: 12px; color: #1e293b; line-height: 1.45; }
-    .ref-banner-cta {
-      position: relative; z-index: 1;
-      background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%);
-      color: #ffffff;
-      font-size: 13px; font-weight: 900;
-      padding: 11px 16px; border-radius: 14px; flex-shrink: 0;
-      box-shadow: 0 8px 18px rgba(20, 83, 45, 0.24);
-    }
-
+    .ref-banner-cta { position: relative; z-index: 1; background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%); color: #ffffff; font-size: 13px; font-weight: 900; padding: 11px 16px; border-radius: 14px; flex-shrink: 0; box-shadow: 0 8px 18px rgba(20, 83, 45, 0.24); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .stat-box {
-      background: #ffffff; border: none; border-radius: 16px; padding: 13px;
-      box-shadow: var(--card-shadow);
-      color: var(--text);
-    }
+    .stat-box { background: #ffffff; border: none; border-radius: 16px; padding: 13px; box-shadow: var(--card-shadow); color: var(--text); }
     .stat-box .k { font-size: 11px; color: var(--text); font-weight: 700; }
     .stat-box .v { font-size: 16px; font-weight: 800; margin-top: 4px; color: var(--text); font-variant-numeric: tabular-nums; }
     .row-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-
     .section-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 8px; }
     .section-title { font-size: 15px; font-weight: 800; margin: 0; color: var(--text); }
     .link-btn { background: none; border: none; color: var(--text); font-weight: 800; font-size: 13px; cursor: pointer; }
-
-    .txn-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 12px 0; border-bottom: 1px solid #f1f5f9;
-    }
+    .txn-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
     .txn-item:last-child { border-bottom: none; }
     .txn-type { font-size: 14px; font-weight: 700; color: var(--text); }
     .txn-meta { font-size: 11px; color: var(--text); margin-top: 2px; word-break: break-word; }
-    .txn-right {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      min-width: 82px; text-align: center; flex-shrink: 0;
-    }
+    .txn-right { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 82px; text-align: center; flex-shrink: 0; }
     .txn-amt { font-size: 14px; font-weight: 800; line-height: 1.2; color: var(--text); font-variant-numeric: tabular-nums; }
     .badge { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; display: inline-block; margin-top: 4px; }
     .b-pending { background: #fef3c7; color: #92400e; }
     .b-ok { background: #dcfce7; color: #166534; }
     .b-bad { background: #fee2e2; color: #991b1b; }
-
-    .verified-tick {
-      display: inline-flex; align-items: center; gap: 4px;
-      background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 800;
-      padding: 3px 9px; border-radius: 99px;
-    }
-
-    /* Admin Top Sub-Navigation */
-    .admin-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .admin-tab-btn {
-      height: 40px;
-      border: none;
-      border-radius: 13px;
-      background: #ffffff;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: var(--card-shadow);
-      transition: background .15s ease, color .15s ease, transform .08s ease;
-    }
-    .admin-tab-btn:active { transform: scale(.985); }
-    .admin-tab-btn.active {
-      background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%);
-      color: #ffffff;
-      box-shadow: 0 8px 18px rgba(20, 83, 45, 0.24);
-    }
-
-    /* Drawer */
-    #drawerBackdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,.42); z-index: 600; display: none;
-    }
+    .verified-tick { display: inline-flex; align-items: center; gap: 4px; background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px; }
+    .admin-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .admin-tab-btn { height: 40px; border: none; border-radius: 13px; background: #ffffff; color: var(--text); font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: var(--card-shadow); }
+    .admin-tab-btn.active { background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%); color: #ffffff; box-shadow: 0 8px 18px rgba(20, 83, 45, 0.24); }
+    #drawerBackdrop { position: fixed; inset: 0; background: rgba(15,23,42,.42); z-index: 600; display: none; }
     #drawerBackdrop.show { display: block; }
-    #drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 276px; background: #fff;
-      z-index: 700; transform: translateX(-100%); transition: transform .25s ease;
-      padding: 20px 16px; display: flex; flex-direction: column; gap: 6px;
-      box-shadow: 12px 0 32px rgba(15,23,42,.12);
-    }
+    #drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 276px; background: #fff; z-index: 700; transform: translateX(-100%); transition: transform .25s ease; padding: 20px 16px; display: flex; flex-direction: column; gap: 6px; box-shadow: 12px 0 32px rgba(15,23,42,.12); }
     #drawer.open { transform: translateX(0); }
-    .nav-item {
-      padding: 12px 14px; border-radius: 12px; border: none; background: transparent;
-      text-align: left; font-size: 15px; font-weight: 700; color: var(--text); cursor: pointer;
-    }
+    .nav-item { padding: 12px 14px; border-radius: 12px; border: none; background: transparent; text-align: left; font-size: 15px; font-weight: 700; color: var(--text); cursor: pointer; }
     .nav-item:hover, .nav-item.active { background: var(--primary-soft); color: var(--primary-mid); }
-
-    /* QR Box */
-    .qr-box {
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-      background: #ffffff; border: none; border-radius: 20px;
-      padding: 18px; margin-bottom: 14px; color: var(--text);
-      box-shadow: var(--card-shadow);
-    }
+    .qr-box { display: flex; flex-direction: column; align-items: center; gap: 10px; background: #ffffff; border: none; border-radius: 20px; padding: 18px; margin-bottom: 14px; color: var(--text); box-shadow: var(--card-shadow); }
     .qr-box img { width: 196px; height: 196px; border-radius: 14px; background: #fff; padding: 8px; box-shadow: var(--card-shadow); }
-
-    /* Custom Alert Modal */
-    #modalBackdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 980;
-      display: none; align-items: center; justify-content: center; padding: 20px;
-    }
+    #modalBackdrop { position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 980; display: none; align-items: center; justify-content: center; padding: 20px; }
     #modalBackdrop.show { display: flex; }
-    .modal-card {
-      width: 100%; max-width: 360px; background: #fff; border-radius: 22px;
-      padding: 22px; box-shadow: 0 20px 40px rgba(15,23,42,.22);
-    }
+    .modal-card { width: 100%; max-width: 360px; background: #fff; border-radius: 22px; padding: 22px; box-shadow: 0 20px 40px rgba(15,23,42,.22); }
     .modal-title { font-size: 18px; font-weight: 800; margin: 0 0 8px; color: var(--text); }
     .modal-title.danger { color: var(--danger); }
     .modal-msg { font-size: 14px; color: var(--text); line-height: 1.55; margin: 0 0 18px; white-space: pre-line; }
     .modal-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .modal-actions.two { grid-template-columns: 1fr 1fr; }
-
-    /* Skeleton */
-    .skel {
-      height: 16px; border-radius: 8px; background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
-      background-size: 200% 100%; animation: sh 1.2s infinite; margin-bottom: 10px;
-    }
+    .skel { height: 16px; border-radius: 8px; background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; animation: sh 1.2s infinite; margin-bottom: 10px; }
     @keyframes sh { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
   </style>
 </head>
 <body>
-
-  <!-- 4-Dot Splash -->
   <div id="splash">
     <div class="brand-row">
       <div class="brand-mark" aria-hidden="true">
@@ -573,27 +270,15 @@
     <div class="dots"><span></span><span></span><span></span><span></span></div>
   </div>
 
-  <!-- Single Global Processing Overlay -->
   <div id="busyBackdrop" aria-live="polite">
-    <div class="busy-card">
-      <div class="spinner"></div>
-      <div style="font-size:14px;font-weight:700;" id="busyText">Processing...</div>
-    </div>
+    <div class="busy-card"><div class="spinner"></div><div style="font-size:14px;font-weight:700;" id="busyText">Processing...</div></div>
   </div>
 
-  <!-- Install Banner -->
   <div id="installBanner">
-    <div>
-      <div style="font-weight:800;font-size:14px;">Install EarnFlow App</div>
-      <div style="font-size:12px;color:var(--text);">Add to your home screen for a native app experience</div>
-    </div>
-    <div style="display:flex;gap:6px;">
-      <button class="btn btn-primary btn-sm" id="installBtn">Install</button>
-      <button class="btn btn-outline btn-sm" onclick="dismissInstall()">✕</button>
-    </div>
+    <div><div style="font-weight:800;font-size:14px;">Install EarnFlow App</div><div style="font-size:12px;color:var(--text);">Add to your home screen for a native app experience</div></div>
+    <div style="display:flex;gap:6px;"><button class="btn btn-primary btn-sm" id="installBtn">Install</button><button class="btn btn-outline btn-sm" onclick="dismissInstall()">✕</button></div>
   </div>
 
-  <!-- Drawer (Profile directly under Home) -->
   <div id="drawerBackdrop" onclick="closeDrawer()"></div>
   <aside id="drawer">
     <div style="display:flex;align-items:center;gap:10px;padding:4px 10px 14px;border-bottom:1px solid var(--border);">
@@ -615,32 +300,16 @@
     <button class="nav-item" data-nav="referral" onclick="go('referral')">Referral</button>
     <button class="nav-item" data-nav="history" onclick="go('history')">All Transactions</button>
     <button class="nav-item" data-nav="admin" onclick="go('admin')">Admin Panel</button>
-    <div style="margin-top:auto;">
-      <button class="btn btn-logout-red" onclick="confirmLogout()">Logout</button>
-    </div>
+    <div style="margin-top:auto;"><button class="btn btn-logout-red" onclick="confirmLogout()">Logout</button></div>
   </aside>
 
-  <!-- Bottom Navigation Bar -->
   <nav id="bottomNav" aria-label="Bottom Navigation">
-    <button class="bnav-btn active" data-bnav="home" onclick="go('home')">
-      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
-      <span>Home</span>
-    </button>
-    <button class="bnav-btn" data-bnav="referral" onclick="go('referral')">
-      <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-      <span>Refer</span>
-    </button>
-    <button class="bnav-btn" data-bnav="history" onclick="go('history')">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/></svg>
-      <span>Transaction</span>
-    </button>
-    <button class="bnav-btn" data-bnav="profile" onclick="go('profile')">
-      <svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
-      <span>Profile</span>
-    </button>
+    <button class="bnav-btn active" data-bnav="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Home</span></button>
+    <button class="bnav-btn" data-bnav="referral" onclick="go('referral')"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Refer</span></button>
+    <button class="bnav-btn" data-bnav="history" onclick="go('history')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/></svg><span>Transaction</span></button>
+    <button class="bnav-btn" data-bnav="profile" onclick="go('profile')"><svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg><span>Profile</span></button>
   </nav>
 
-  <!-- Custom Alert Modal -->
   <div id="modalBackdrop">
     <div class="modal-card">
       <h3 class="modal-title" id="modalTitle">Alert</h3>
@@ -652,7 +321,7 @@
     </div>
   </div>
 
-  <!-- AUTH STEP 1: MOBILE NUMBER + CONTINUE -->
+  <!-- AUTH STEP 1 -->
   <section id="view-auth-phone" class="view active">
     <div class="auth-wrap">
       <div class="auth-brand">
@@ -671,48 +340,26 @@
       </div>
       <h1 class="auth-heading">Mobile Number</h1>
       <p class="auth-sub">Enter your 10-digit mobile number. Existing accounts go to Login; new numbers go to Registration.</p>
-      <div class="field-card focused">
-        <label>Mobile Number</label>
-        <input id="authPhone" type="tel" maxlength="10" placeholder="Enter 10-digit mobile number" inputmode="numeric" />
-      </div>
-      <div class="auth-footer">
-        <button class="btn btn-primary" id="authContinueBtn" onclick="doCheckPhone()">Continue</button>
-      </div>
+      <div class="field-card focused"><label>Mobile Number</label><input id="authPhone" type="tel" maxlength="10" placeholder="Enter 10-digit mobile number" inputmode="numeric" /></div>
+      <div class="auth-footer"><button class="btn btn-primary" id="authContinueBtn" onclick="doCheckPhone()">Continue</button></div>
     </div>
   </section>
 
-  <!-- AUTH STEP 2A (REGISTERED): PASSWORD + FORGOT PASSWORD -->
+  <!-- LOGIN -->
   <section id="view-auth-password" class="view">
-    <div class="header">
-      <div class="header-left">
-        <button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <h1 class="header-title">Login</h1>
-      </div>
-    </div>
+    <div class="header"><div class="header-left"><button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><h1 class="header-title">Login</h1></div></div>
     <div class="auth-wrap">
       <h1 class="auth-heading">Enter Password</h1>
       <p class="auth-sub" id="loginPhoneHint">Mobile: -</p>
-      <div class="field-card focused">
-        <label>Password</label>
-        <input id="loginPass" type="password" placeholder="Enter your account password" />
-      </div>
-      <div style="margin-top:10px;text-align:left;">
-        <button class="link-btn" onclick="openForgotFromPhone()">Forgot Password?</button>
-      </div>
-      <div class="auth-footer">
-        <button class="btn btn-primary" id="loginBtn" onclick="doLogin()">Login</button>
-      </div>
+      <div class="field-card focused"><label>Password</label><input id="loginPass" type="password" placeholder="Enter your account password" /></div>
+      <div style="margin-top:10px;text-align:left;"><button class="link-btn" onclick="openForgotFromPhone()">Forgot Password?</button></div>
+      <div class="auth-footer"><button class="btn btn-primary" id="loginBtn" onclick="doLogin()">Login</button></div>
     </div>
   </section>
 
-  <!-- AUTH STEP 2B (UNREGISTERED): TOP GOOGLE BUTTON + EDITABLE FIELDS + NEXT ON DATA FILLED -->
+  <!-- REGISTER DETAILS -->
   <section id="view-reg-details" class="view">
-    <div class="header">
-      <div class="header-left">
-        <button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <h1 class="header-title">Create Account</h1>
-      </div>
-    </div>
+    <div class="header"><div class="header-left"><button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><h1 class="header-title">Create Account</h1></div></div>
     <div class="auth-wrap">
       <div class="reg-google-top">
         <h1 class="auth-heading" style="margin:0;">Basic Details</h1>
@@ -731,115 +378,61 @@
 
       <div class="field-stack" id="regManualFields" style="display:none;">
         <h2 class="manual-section-heading" id="regFieldsHeading">Manual Entry</h2>
-        <div class="field-card focused">
-          <label>Full Name</label>
-          <input id="regName" type="text" placeholder="Enter your full name" oninput="syncRegNextButton()" />
-        </div>
-        <div class="field-card">
-          <label>Email Address</label>
-          <input id="regEmail" type="email" placeholder="Enter your email address" oninput="syncRegNextButton()" />
-        </div>
-        <div class="field-card">
-          <label>Referral Code (Optional)</label>
-          <input id="regRef" type="text" placeholder="Enter referral code if invited" />
-        </div>
+        <div class="field-card focused"><label>Full Name</label><input id="regName" type="text" placeholder="Enter your full name" oninput="syncRegNextButton()" /></div>
+        <div class="field-card"><label>Email Address</label><input id="regEmail" type="email" placeholder="Enter your email address" oninput="syncRegNextButton()" /></div>
+        <div class="field-card"><label>Referral Code (Optional)</label><input id="regRef" type="text" placeholder="Enter referral code if invited" /></div>
       </div>
 
-      <div class="auth-footer">
-        <button class="btn btn-primary" id="regNextBtn" style="display:none;" onclick="goRegSetPassword()">Next</button>
-      </div>
+      <div class="auth-footer"><button class="btn btn-primary" id="regNextBtn" style="display:none;" onclick="goRegSetPassword()">Next</button></div>
     </div>
   </section>
 
-  <!-- AUTH STEP 3 (UNREGISTERED): SET PASSWORD -->
+  <!-- SET PASSWORD -->
   <section id="view-reg-password" class="view">
-    <div class="header">
-      <div class="header-left">
-        <button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <h1 class="header-title">Set Password</h1>
-      </div>
-    </div>
+    <div class="header"><div class="header-left"><button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><h1 class="header-title">Set Password</h1></div></div>
     <div class="auth-wrap">
       <h1 class="auth-heading">Set Password</h1>
       <p class="auth-sub">Create a password for your account (minimum 4 characters).</p>
-      <div class="field-card focused">
-        <label>Password</label>
-        <input id="regPass" type="password" placeholder="Create password (min 4 chars)" />
-      </div>
-      <div class="auth-footer">
-        <button class="btn btn-primary" onclick="goRegConfirmPassword()">Next</button>
-      </div>
+      <div class="field-card focused"><label>Password</label><input id="regPass" type="password" placeholder="Create password (min 4 chars)" /></div>
+      <div class="auth-footer"><button class="btn btn-primary" onclick="goRegConfirmPassword()">Next</button></div>
     </div>
   </section>
 
-  <!-- AUTH STEP 4 (UNREGISTERED): CONFIRM PASSWORD + REGISTER -->
+  <!-- CONFIRM PASSWORD -->
   <section id="view-reg-confirm" class="view">
-    <div class="header">
-      <div class="header-left">
-        <button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <h1 class="header-title">Confirm Password</h1>
-      </div>
-    </div>
+    <div class="header"><div class="header-left"><button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><h1 class="header-title">Confirm Password</h1></div></div>
     <div class="auth-wrap">
       <h1 class="auth-heading">Confirm Password</h1>
       <p class="auth-sub">Re-enter your password to verify and complete registration.</p>
-      <div class="field-card focused">
-        <label>Confirm Password</label>
-        <input id="regConfirm" type="password" placeholder="Re-enter password to confirm" />
-      </div>
-      <div class="auth-footer">
-        <button class="btn btn-primary" id="regBtn" onclick="doRegister()">Register</button>
-      </div>
+      <div class="field-card focused"><label>Confirm Password</label><input id="regConfirm" type="password" placeholder="Re-enter password to confirm" /></div>
+      <div class="auth-footer"><button class="btn btn-primary" id="regBtn" onclick="doRegister()">Register</button></div>
     </div>
   </section>
 
   <!-- FORGOT PASSWORD -->
   <section id="view-forgot" class="view">
-    <div class="header">
-      <div class="header-left">
-        <button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <h1 class="header-title">Forgot Password</h1>
-      </div>
-    </div>
+    <div class="header"><div class="header-left"><button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><h1 class="header-title">Forgot Password</h1></div></div>
     <div class="auth-wrap">
       <h1 class="auth-heading">Reset via Email</h1>
       <p class="auth-sub">Your registered account password will be sent to your email address.</p>
-      <div class="field-card focused">
-        <label>Registered Mobile Number</label>
-        <input id="forgotPhone" type="tel" maxlength="10" placeholder="Enter 10-digit mobile number" inputmode="numeric" />
-      </div>
-      <div class="auth-footer">
-        <button class="btn btn-primary" id="forgotBtn" onclick="doForgotPassword()">Send Password to Email</button>
-      </div>
+      <div class="field-card focused"><label>Registered Mobile Number</label><input id="forgotPhone" type="tel" maxlength="10" placeholder="Enter 10-digit mobile number" inputmode="numeric" /></div>
+      <div class="auth-footer"><button class="btn btn-primary" id="forgotBtn" onclick="doForgotPassword()">Send Password to Email</button></div>
     </div>
   </section>
 
-  <!-- HOME (Hamburger + Bold User Name Only) -->
+  <!-- HOME -->
   <section id="view-home" class="view">
     <div class="header">
-      <div class="header-left">
-        <button class="icon-btn" onclick="openDrawer()">☰</button>
-        <div class="user-name-bold" id="homeUserName">User</div>
-      </div>
+      <div class="header-left"><button class="icon-btn" onclick="openDrawer()">☰</button><div class="user-name-bold" id="homeUserName">User</div></div>
       <button class="icon-btn" id="refreshBtn" title="Refresh" aria-label="Refresh" onclick="refreshDashboard(true)">
-        <svg viewBox="0 0 24 24">
-          <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
-          <polyline points="21 3 21 9 15 9"/>
-        </svg>
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
       </button>
     </div>
     <div class="content">
-      <div id="homeSkel">
-        <div class="skel" style="height:124px;border-radius:22px;"></div>
-        <div class="skel" style="height:74px;border-radius:16px;"></div>
-        <div class="skel" style="height:68px;border-radius:20px;"></div>
-      </div>
+      <div id="homeSkel"><div class="skel" style="height:124px;border-radius:22px;"></div><div class="skel" style="height:74px;border-radius:16px;"></div><div class="skel" style="height:68px;border-radius:20px;"></div></div>
       <div id="homeBody" style="display:none;">
         <div class="wallet-card">
-          <div class="wallet-top">
-            <div class="wallet-label">Wallet Balance</div>
-            <div class="wallet-pill">IST LIVE</div>
-          </div>
+          <div class="wallet-top"><div class="wallet-label">Wallet Balance</div><div class="wallet-pill">IST LIVE</div></div>
           <div class="wallet-bal" id="hWallet">₹0</div>
           <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text);">
             <span>Status: <b id="hPkgStatus">INACTIVE</b></span>
@@ -847,53 +440,31 @@
           </div>
         </div>
         <div class="row-actions">
-          <button class="btn btn-active-pkg" id="homePkgBtn" onclick="onHomePkgClick()">
-            <span class="status-dot"></span>
-            <span>Activate Package</span>
-          </button>
+          <button class="btn btn-active-pkg" id="homePkgBtn" onclick="onHomePkgClick()"><span class="status-dot"></span><span>Activate Package</span></button>
           <button class="btn btn-withdraw-green" onclick="go('withdraw')">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
-              <path d="M7 9h10"/>
-              <path d="M12 13v5"/>
-              <path d="M9.5 15.5L12 18l2.5-2.5"/>
-            </svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h10"/><path d="M12 13v5"/><path d="M9.5 15.5L12 18l2.5-2.5"/></svg>
             <span>Withdraw</span>
           </button>
         </div>
-
-        <!-- Referral Card Directly Above Recent Transactions -->
         <button class="ref-banner" id="homeRefBanner" onclick="shareReferral()">
           <div>
-            <div class="ref-banner-top">
-              <span class="ref-banner-kicker">Invite & Earn</span>
-              <span class="ref-reward-pill" id="refBannerPill">₹100 BONUS</span>
-            </div>
+            <div class="ref-banner-top"><span class="ref-banner-kicker">Invite & Earn</span><span class="ref-reward-pill" id="refBannerPill">₹100 BONUS</span></div>
             <div class="ref-banner-title" id="refBannerReward">Earn ₹100 per referral</div>
             <div class="ref-banner-sub">Tap to share with friends across all apps and unlock instant bonus.</div>
           </div>
           <div class="ref-banner-cta">Share</div>
         </button>
-
         <div class="surface-card">
-          <div class="section-head" style="margin-top:0;">
-            <h3 class="section-title">Recent Transactions</h3>
-            <button class="link-btn" onclick="go('history')">Show More</button>
-          </div>
+          <div class="section-head" style="margin-top:0;"><h3 class="section-title">Recent Transactions</h3><button class="link-btn" onclick="go('history')">Show More</button></div>
           <div id="homeTxns"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ACTIVATE PACKAGE (QR + UTR) -->
+  <!-- ACTIVATE -->
   <section id="view-activate" class="view">
-    <div class="header">
-      <div class="header-left">
-        <button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <h1 class="header-title">Activate Package</h1>
-      </div>
-    </div>
+    <div class="header"><div class="header-left"><button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><h1 class="header-title">Activate Package</h1></div></div>
     <div class="content">
       <div class="qr-box">
         <div style="font-size:13px;color:var(--text);">Package Amount</div>
@@ -901,49 +472,25 @@
         <img id="actQrImg" alt="UPI QR Code" />
         <div style="font-size:12px;font-weight:700;" id="actUpiText">UPI: -</div>
       </div>
-      <div class="field-card focused" style="margin-bottom:14px;">
-        <label>UTR / Transaction ID (Unique)</label>
-        <input id="actUtr" type="text" placeholder="Enter 12-digit UPI UTR number" />
-      </div>
+      <div class="field-card focused" style="margin-bottom:14px;"><label>UTR / Transaction ID (Unique)</label><input id="actUtr" type="text" placeholder="Enter 12-digit UPI UTR number" /></div>
       <button class="btn btn-primary" id="actSubmitBtn" onclick="doActivateRequest()">Submit UTR for Approval</button>
-      <p style="font-size:12px;color:var(--text);margin-top:12px;">
-        Once approved by Admin, your package becomes active and daily earnings start from 00:00 IST the next day.
-      </p>
+      <p style="font-size:12px;color:var(--text);margin-top:12px;">Once approved by Admin, your package becomes active and daily earnings start from 00:00 IST the next day.</p>
     </div>
   </section>
 
-  <!-- WITHDRAW (Amount Only) -->
+  <!-- WITHDRAW -->
   <section id="view-withdraw" class="view">
-    <div class="header">
-      <div class="header-left">
-        <button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <h1 class="header-title">Withdraw</h1>
-      </div>
-    </div>
+    <div class="header"><div class="header-left"><button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><h1 class="header-title">Withdraw</h1></div></div>
     <div class="content">
       <div class="wallet-card">
-        <div class="wallet-top">
-          <div class="wallet-label">Available Wallet Balance</div>
-          <div class="wallet-pill">₹100 STEP</div>
-        </div>
+        <div class="wallet-top"><div class="wallet-label">Available Wallet Balance</div><div class="wallet-pill">₹100 STEP</div></div>
         <div class="wallet-bal" id="wdlBal">₹0</div>
         <div style="font-size:12px;color:var(--text);" id="wdlRulesText">Min ₹200 • ₹100 multiple</div>
       </div>
-      <div class="surface-card" style="margin-bottom:14px;">
-        <div style="font-size:12px;color:var(--text);font-weight:700;">Payout Destination</div>
-        <div style="font-size:14px;font-weight:800;margin-top:4px;" id="wdlDestText">Not configured</div>
-      </div>
-      <div class="field-card focused" style="margin-bottom:14px;">
-        <label>Withdrawal Amount (₹100 Multiple)</label>
-        <input id="wdlAmt" type="number" inputmode="numeric" placeholder="Enter amount (e.g. 200, 300)" />
-      </div>
+      <div class="surface-card" style="margin-bottom:14px;"><div style="font-size:12px;color:var(--text);font-weight:700;">Payout Destination</div><div style="font-size:14px;font-weight:800;margin-top:4px;" id="wdlDestText">Not configured</div></div>
+      <div class="field-card focused" style="margin-bottom:14px;"><label>Withdrawal Amount (₹100 Multiple)</label><input id="wdlAmt" type="number" inputmode="numeric" placeholder="Enter amount (e.g. 200, 300)" /></div>
       <button class="btn btn-withdraw-green" id="wdlBtn" onclick="doWithdraw()">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="16" rx="2.5"/>
-          <path d="M7 9h10"/>
-          <path d="M12 13v5"/>
-          <path d="M9.5 15.5L12 18l2.5-2.5"/>
-        </svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h10"/><path d="M12 13v5"/><path d="M9.5 15.5L12 18l2.5-2.5"/></svg>
         <span>Submit Withdrawal Request</span>
       </button>
     </div>
@@ -951,70 +498,43 @@
 
   <!-- REFERRAL -->
   <section id="view-referral" class="view">
-    <div class="header">
-      <div class="header-left">
-        <button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <h1 class="header-title">Referral</h1>
-      </div>
-    </div>
+    <div class="header"><div class="header-left"><button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><h1 class="header-title">Referral</h1></div></div>
     <div class="content">
       <div class="ref-banner" style="cursor:default;">
         <div>
-          <div class="ref-banner-top">
-            <span class="ref-banner-kicker">Your Referral Code</span>
-            <span class="ref-reward-pill" id="refPagePill">₹100 BONUS</span>
-          </div>
+          <div class="ref-banner-top"><span class="ref-banner-kicker">Your Referral Code</span><span class="ref-reward-pill" id="refPagePill">₹100 BONUS</span></div>
           <div class="ref-banner-title" id="refCodeText">-</div>
           <div class="ref-banner-sub" id="refLinkText">-</div>
         </div>
       </div>
       <button class="btn btn-primary" style="margin-bottom:14px;" onclick="shareReferral()">Share Referral Link</button>
       <div class="grid-2">
-        <div class="stat-box"><div class="k">Total Referrals</div><div class="v" id="refTotal">0</div></div>
-        <div class="stat-box"><div class="k">Current Cycle Refs</div><div class="v" id="refCycle">0</div></div>
+        <div class="stat-box"><div class="k">Active Referrals</div><div class="v" id="refTotal">0</div></div>
+        <div class="stat-box"><div class="k">Total Registered</div><div class="v" id="refRegisteredTotal">0</div></div>
+      </div>
+      <div class="surface-card">
+        <h3 class="section-title" style="margin-bottom:6px;">Referral List</h3>
+        <div id="referralListBox"></div>
       </div>
     </div>
   </section>
 
   <!-- ALL TRANSACTIONS -->
   <section id="view-history" class="view">
-    <div class="header">
-      <div class="header-left">
-        <button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <h1 class="header-title">Transactions</h1>
-      </div>
-    </div>
-    <div class="content">
-      <div class="surface-card" id="allTxns"></div>
-    </div>
+    <div class="header"><div class="header-left"><button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><h1 class="header-title">Transactions</h1></div></div>
+    <div class="content"><div class="surface-card" id="allTxns"></div></div>
   </section>
 
-  <!-- PROFILE, BANK & PASSWORD -->
+  <!-- PROFILE -->
   <section id="view-profile" class="view">
-    <div class="header">
-      <div class="header-left">
-        <button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <h1 class="header-title">Profile</h1>
-      </div>
-    </div>
+    <div class="header"><div class="header-left"><button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><h1 class="header-title">Profile</h1></div></div>
     <div class="content">
-      <div class="surface-card">
-        <div style="font-size:16px;font-weight:800;" id="pName">-</div>
-        <div style="font-size:13px;color:var(--text);margin-top:4px;" id="pPhone">-</div>
-        <div style="font-size:13px;color:var(--text);margin-top:2px;" id="pEmail">-</div>
-      </div>
-
+      <div class="surface-card"><div style="font-size:16px;font-weight:800;" id="pName">-</div><div style="font-size:13px;color:var(--text);margin-top:4px;" id="pPhone">-</div><div style="font-size:13px;color:var(--text);margin-top:2px;" id="pEmail">-</div></div>
       <div class="surface-card" id="bankCard">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <h3 class="section-title">Bank Details</h3>
-          <span id="bankBadge" class="badge b-pending">NOT ADDED</span>
-        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;"><h3 class="section-title">Bank Details</h3><span id="bankBadge" class="badge b-pending">NOT ADDED</span></div>
         <div style="font-size:13px;line-height:1.6;" id="bankCardSummary">No verified bank account added yet.</div>
-        <div style="margin-top:12px;">
-          <button class="btn btn-outline btn-sm" onclick="toggleBankForm(true)">Edit / Add Bank</button>
-        </div>
+        <div style="margin-top:12px;"><button class="btn btn-outline btn-sm" onclick="toggleBankForm(true)">Edit / Add Bank</button></div>
       </div>
-
       <div id="bankFormBox" class="surface-card" style="display:none;">
         <div class="field-stack">
           <div class="field-card"><label>Account Holder Name</label><input id="bHolder" type="text" placeholder="Enter account holder name" /></div>
@@ -1022,28 +542,15 @@
           <div class="field-card"><label>IFSC Code</label><input id="bIfsc" type="text" placeholder="Enter IFSC code" /></div>
           <div class="field-card"><label>Bank Name</label><input id="bName" type="text" placeholder="Enter bank name" /></div>
           <div class="field-card"><label>UPI ID</label><input id="bUpi" type="text" placeholder="Enter UPI ID (e.g. name@upi)" /></div>
-          <div class="row-actions" style="margin-bottom:0;">
-            <button class="btn btn-primary" id="bankBtn" onclick="doSubmitBank()">Submit for Approval</button>
-            <button class="btn btn-outline" onclick="toggleBankForm(false)">Cancel</button>
-          </div>
+          <div class="row-actions" style="margin-bottom:0;"><button class="btn btn-primary" id="bankBtn" onclick="doSubmitBank()">Submit for Approval</button><button class="btn btn-outline" onclick="toggleBankForm(false)">Cancel</button></div>
         </div>
       </div>
-
       <div class="surface-card">
         <h3 class="section-title" style="margin-bottom:10px;">Change Password</h3>
         <div class="field-stack">
-          <div class="field-card">
-            <label>Current Password</label>
-            <input id="cpCurrent" type="password" placeholder="Enter current password" />
-          </div>
-          <div class="field-card">
-            <label>New Password</label>
-            <input id="cpNew" type="password" placeholder="Enter new password (min 4 chars)" />
-          </div>
-          <div class="field-card">
-            <label>Confirm New Password</label>
-            <input id="cpConfirm" type="password" placeholder="Re-enter new password" />
-          </div>
+          <div class="field-card"><label>Current Password</label><input id="cpCurrent" type="password" placeholder="Enter current password" /></div>
+          <div class="field-card"><label>New Password</label><input id="cpNew" type="password" placeholder="Enter new password (min 4 chars)" /></div>
+          <div class="field-card"><label>Confirm New Password</label><input id="cpConfirm" type="password" placeholder="Re-enter new password" /></div>
           <button class="btn btn-primary" id="cpBtn" onclick="doChangePassword()">Update Password</button>
         </div>
       </div>
@@ -1053,47 +560,23 @@
   <!-- ADMIN PANEL -->
   <section id="view-admin" class="view">
     <div class="header">
-      <div class="header-left">
-        <button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <h1 class="header-title">Admin Panel</h1>
-      </div>
+      <div class="header-left"><button class="back-btn" aria-label="Back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><h1 class="header-title">Admin Panel</h1></div>
       <button class="btn btn-outline btn-sm" id="adminLockBtn" style="display:none;" onclick="lockAdminPanel()">Lock</button>
     </div>
     <div class="content">
       <div id="adminAuthBox" class="surface-card">
-        <div class="field-card focused" style="margin-bottom:12px;">
-          <label>Admin User</label>
-          <input id="adminUserInput" type="text" placeholder="Enter admin username" />
-        </div>
-        <div class="field-card focused" style="margin-bottom:12px;">
-          <label>Admin Password</label>
-          <input id="adminSecretInput" type="password" placeholder="Enter admin password" />
-        </div>
+        <div class="field-card focused" style="margin-bottom:12px;"><label>Admin User</label><input id="adminUserInput" type="text" placeholder="Enter admin username" /></div>
+        <div class="field-card focused" style="margin-bottom:12px;"><label>Admin Password</label><input id="adminSecretInput" type="password" placeholder="Enter admin password" /></div>
         <button class="btn btn-primary" id="adminUnlockBtn" onclick="loadAdminPanel()">Unlock Admin Panel</button>
       </div>
-
       <div id="adminPanelBody" style="display:none;">
-        <!-- Top Admin Navigation -->
         <div class="admin-tabs" role="tablist" aria-label="Admin Sections">
           <button class="admin-tab-btn active" data-atab="requests" onclick="switchAdminTab('requests')">All Request</button>
           <button class="admin-tab-btn" data-atab="users" onclick="switchAdminTab('users')">All User</button>
           <button class="admin-tab-btn" data-atab="settings" onclick="switchAdminTab('settings')">Setting</button>
         </div>
-
-        <!-- Tab 1: All Request (Direct List, No Sub-Headings) -->
-        <div id="adminTab-requests">
-          <div class="surface-card" id="adminAllRequests"></div>
-        </div>
-
-        <!-- Tab 2: All User -->
-        <div id="adminTab-users" style="display:none;">
-          <div class="surface-card">
-            <h3 class="section-title">All Users</h3>
-            <div id="adminAllUsers"></div>
-          </div>
-        </div>
-
-        <!-- Tab 3: Setting -->
+        <div id="adminTab-requests"><div class="surface-card" id="adminAllRequests"></div></div>
+        <div id="adminTab-users" style="display:none;"><div class="surface-card"><h3 class="section-title">All Users</h3><div id="adminAllUsers"></div></div></div>
         <div id="adminTab-settings" style="display:none;">
           <div class="surface-card">
             <h3 class="section-title">Settings (Row 2)</h3>
@@ -1107,10 +590,7 @@
               <div class="field-card"><label>Multiple</label><input id="sMult" type="number" /></div>
               <div class="field-card"><label>Status (ON/OFF)</label><input id="sStatus" type="text" /></div>
             </div>
-            <div class="field-card" style="margin-bottom:12px;">
-              <label>Admin UPI ID</label>
-              <input id="sUpi" type="text" />
-            </div>
+            <div class="field-card" style="margin-bottom:12px;"><label>Admin UPI ID</label><input id="sUpi" type="text" /></div>
             <div class="grid-2">
               <div class="field-card"><label>Admin User</label><input id="sAdminUser" type="text" /></div>
               <div class="field-card"><label>Admin Password</label><input id="sAdminPass" type="text" /></div>
@@ -1123,13 +603,14 @@
   </section>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwO9nYJpraxXId8YHLo6URR-GJ9388bC6E90q4hhRitmQKTPIzIHyxTGUgZMWFX4XnR/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyGUEmIHFC2xx003nDMG9NbHY5CsWCa7vVqp7Oqq_CyodT6YHDxRwj7jAWaS0euBcrK/exec';
     const GOOGLE_CLIENT_ID = '897016653713-4ss203ndanfrb2uiomclcrit3hhhh0a7.apps.googleusercontent.com';
 
     let state = {
       user: JSON.parse(localStorage.getItem('ef_user') || 'null'),
       settings: JSON.parse(localStorage.getItem('ef_settings') || 'null'),
       history: JSON.parse(localStorage.getItem('ef_history') || '[]'),
+      referrals: JSON.parse(localStorage.getItem('ef_referrals') || '[]'),
       authPhone: '',
       adminUser: '',
       adminSecret: '',
@@ -1148,9 +629,7 @@
         const base64 = part.replace(/-/g, '+').replace(/_/g, '/');
         const json = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
         return JSON.parse(json);
-      } catch (_) {
-        return null;
-      }
+      } catch (_) { return null; }
     }
 
     function syncRegNextButton() {
@@ -1203,12 +682,7 @@
     }
 
     function triggerManualEntryAlert(reasonText) {
-      showAlert(
-        'Enter Manual',
-        reasonText || 'Google autofill did not work. Tap OK to enter your details manually.',
-        revealManualRegStep,
-        { okText: 'OK' }
-      );
+      showAlert('Enter Manual', reasonText || 'Google autofill did not work. Tap OK to enter your details manually.', revealManualRegStep, { okText: 'OK' });
     }
 
     function ensureGoogleClient() {
@@ -1218,11 +692,8 @@
           client_id: GOOGLE_CLIENT_ID,
           callback: (response) => {
             const payload = decodeJwtPayload(response && response.credential);
-            if (payload && (payload.name || payload.email)) {
-              applyGoogleProfileToReg(payload.name || '', payload.email || '');
-            } else {
-              triggerManualEntryAlert('Could not read Google account details. Tap OK to enter manually.');
-            }
+            if (payload && (payload.name || payload.email)) applyGoogleProfileToReg(payload.name || '', payload.email || '');
+            else triggerManualEntryAlert('Could not read Google account details. Tap OK to enter manually.');
           }
         });
         state.googleInitialized = true;
@@ -1232,12 +703,8 @@
 
     async function continueWithGoogleAutofill() {
       if (state.busy) return;
-      if (!navigator.onLine) {
-        return triggerManualEntryAlert('No internet connection for Google autofill. Tap OK to enter manually.');
-      }
-      if (!ensureGoogleClient()) {
-        return triggerManualEntryAlert('Google sign-in could not load. Tap OK to enter manually.');
-      }
+      if (!navigator.onLine) return triggerManualEntryAlert('No internet connection for Google autofill. Tap OK to enter manually.');
+      if (!ensureGoogleClient()) return triggerManualEntryAlert('Google sign-in could not load. Tap OK to enter manually.');
 
       if (window.google && google.accounts && google.accounts.oauth2 && google.accounts.oauth2.initTokenClient) {
         try {
@@ -1245,22 +712,13 @@
             client_id: GOOGLE_CLIENT_ID,
             scope: 'openid profile email',
             callback: async (tokenResp) => {
-              if (!tokenResp || !tokenResp.access_token) {
-                return triggerManualEntryAlert('Google autofill did not complete. Tap OK to enter manually.');
-              }
+              if (!tokenResp || !tokenResp.access_token) return triggerManualEntryAlert('Google autofill did not complete. Tap OK to enter manually.');
               try {
-                const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-                  headers: { Authorization: 'Bearer ' + tokenResp.access_token }
-                });
+                const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + tokenResp.access_token } });
                 const info = await res.json();
-                if (info && (info.name || info.email)) {
-                  applyGoogleProfileToReg(info.name || '', info.email || '');
-                } else {
-                  triggerManualEntryAlert('Google profile details were empty. Tap OK to enter manually.');
-                }
-              } catch (_) {
-                triggerManualEntryAlert('Unable to fetch Google profile. Tap OK to enter manually.');
-              }
+                if (info && (info.name || info.email)) applyGoogleProfileToReg(info.name || '', info.email || '');
+                else triggerManualEntryAlert('Google profile details were empty. Tap OK to enter manually.');
+              } catch (_) { triggerManualEntryAlert('Unable to fetch Google profile. Tap OK to enter manually.'); }
             }
           });
           tokenClient.requestAccessToken({ prompt: 'select_account' });
@@ -1270,228 +728,72 @@
 
       try {
         google.accounts.id.prompt((notification) => {
-          if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
-            triggerManualEntryAlert('Google prompt was blocked or skipped. Tap OK to enter manually.');
-          }
+          if (notification.isNotDisplayed() || notification.isSkippedMoment()) triggerManualEntryAlert('Google prompt was blocked or skipped. Tap OK to enter manually.');
         });
-      } catch (_) {
-        triggerManualEntryAlert('Google autofill failed. Tap OK to enter manually.');
-      }
+      } catch (_) { triggerManualEntryAlert('Google autofill failed. Tap OK to enter manually.'); }
     }
 
     (function setupPWA() {
       const makePngIcon = (size) => {
-        const c = document.createElement('canvas');
-        c.width = size;
-        c.height = size;
-        const ctx = c.getContext('2d');
-        const r = Math.round(size * 0.22);
-        const grad = ctx.createLinearGradient(0, 0, size, size);
-        grad.addColorStop(0, '#16a34a');
-        grad.addColorStop(1, '#14532d');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.roundRect(0, 0, size, size, r);
-        ctx.fill();
-
-        const s = size / 24;
-        ctx.strokeStyle = '#dcfce7';
-        ctx.lineWidth = Math.max(2, 2 * s);
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        ctx.moveTo(5 * s, 9.5 * s);
-        ctx.lineTo(11 * s, 4.5 * s);
-        ctx.lineTo(15 * s, 8.5 * s);
-        ctx.stroke();
-
-        ctx.fillStyle = '#86efac';
-        ctx.lineWidth = Math.max(1, 1.2 * s);
-        ctx.beginPath();
-        ctx.moveTo(8.5 * s, 9.5 * s);
-        ctx.lineTo(13.5 * s, 5.5 * s);
-        ctx.lineTo(17.5 * s, 9.5 * s);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.roundRect(3 * s, 8.5 * s, 18 * s, 12 * s, 3 * s);
-        ctx.fill();
-
-        ctx.fillStyle = '#14532d';
-        ctx.beginPath();
-        ctx.roundRect(16 * s, 12.5 * s, 5 * s, 4 * s, 2 * s);
-        ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(17 * s, 14.5 * s, 1 * s, 0, Math.PI * 2);
-        ctx.fill();
-
+        const c = document.createElement('canvas'); c.width = size; c.height = size;
+        const ctx = c.getContext('2d'); const r = Math.round(size * 0.22);
+        const grad = ctx.createLinearGradient(0, 0, size, size); grad.addColorStop(0, '#16a34a'); grad.addColorStop(1, '#14532d');
+        ctx.fillStyle = grad; ctx.beginPath(); ctx.roundRect(0, 0, size, size, r); ctx.fill();
+        const s = size / 24; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(3 * s, 8.5 * s, 18 * s, 12 * s, 3 * s); ctx.fill();
+        ctx.fillStyle = '#14532d'; ctx.beginPath(); ctx.roundRect(16 * s, 12.5 * s, 5 * s, 4 * s, 2 * s); ctx.fill();
         return c.toDataURL('image/png');
       };
-
       const isSecureWeb = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
       if (isSecureWeb) {
-        const icon192 = makePngIcon(192);
-        const icon512 = makePngIcon(512);
         const baseScope = location.pathname.replace(/[^/]*$/, '') || '/';
-        const startUrl = location.pathname || './';
-        const manifest = {
-          id: baseScope,
-          name: 'EarnFlow',
-          short_name: 'EarnFlow',
-          start_url: startUrl,
-          scope: baseScope,
-          display: 'standalone',
-          background_color: '#ffffff',
-          theme_color: '#ffffff',
-          icons: [
-            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
-            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' },
-            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
-          ]
-        };
-        const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const link = document.getElementById('manifestLink') || document.createElement('link');
-        link.rel = 'manifest';
-        link.href = URL.createObjectURL(mBlob);
-        if (!link.parentNode) document.head.appendChild(link);
+        const manifest = { id: baseScope, name: 'EarnFlow', short_name: 'EarnFlow', start_url: location.pathname || './', scope: baseScope, display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff', icons: [{ src: makePngIcon(192), sizes: '192x192', type: 'image/png' }, { src: makePngIcon(512), sizes: '512x512', type: 'image/png' }] };
+        const link = document.getElementById('manifestLink'); if (link) link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
       }
-
       if (isSecureWeb && 'serviceWorker' in navigator) {
-        const swCode = `
-          const CACHE = 'earnflow-v1';
-          self.addEventListener('install', e => {
-            self.skipWaiting();
-          });
-          self.addEventListener('activate', e => {
-            e.waitUntil(self.clients.claim());
-          });
-          self.addEventListener('fetch', e => {
-            if (e.request.method !== 'GET') return;
-            e.respondWith(
-              fetch(e.request).catch(() => caches.match(e.request))
-            );
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swBlob = new Blob([`self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});`], { type: 'application/javascript' });
         navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
       }
     })();
 
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      state.deferredInstall = e;
-      if (!localStorage.getItem('ef_install_dismissed')) {
-        document.getElementById('installBanner').classList.add('show');
-      }
-    });
-    document.getElementById('installBtn').onclick = async () => {
-      if (!state.deferredInstall) {
-        showAlert('Install Info', 'Open this page over HTTPS (such as GitHub Pages) in Chrome, then tap Menu -> Install app to add EarnFlow to your App List.');
-        return;
-      }
-      state.deferredInstall.prompt();
-      await state.deferredInstall.userChoice;
-      state.deferredInstall = null;
-      document.getElementById('installBanner').classList.remove('show');
-    };
-    function dismissInstall() {
-      localStorage.setItem('ef_install_dismissed', '1');
-      document.getElementById('installBanner').classList.remove('show');
-    }
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); state.deferredInstall = e; if (!localStorage.getItem('ef_install_dismissed')) document.getElementById('installBanner').classList.add('show'); });
+    document.getElementById('installBtn').onclick = async () => { if (!state.deferredInstall) return showAlert('Install Info', 'Open over HTTPS in Chrome, then tap Menu -> Install app.'); state.deferredInstall.prompt(); await state.deferredInstall.userChoice; state.deferredInstall = null; document.getElementById('installBanner').classList.remove('show'); };
+    function dismissInstall() { localStorage.setItem('ef_install_dismissed', '1'); document.getElementById('installBanner').classList.remove('show'); }
 
     const urlRef = new URLSearchParams(location.search).get('ref');
     if (urlRef) document.getElementById('regRef').value = urlRef.toUpperCase();
 
-    function setBusy(on, label = 'Processing...', btn = null) {
-      state.busy = on;
-      document.getElementById('busyText').textContent = label;
-      document.getElementById('busyBackdrop').classList.toggle('show', on);
-      if (btn) btn.disabled = on;
-    }
+    function setBusy(on, label = 'Processing...', btn = null) { state.busy = on; document.getElementById('busyText').textContent = label; document.getElementById('busyBackdrop').classList.toggle('show', on); if (btn) btn.disabled = on; }
 
     function showAlert(title, message, onOk, opts = {}) {
-      const titleEl = document.getElementById('modalTitle');
-      const okBtn = document.getElementById('modalOkBtn');
-      const cancelBtn = document.getElementById('modalCancelBtn');
-      const actionsEl = document.getElementById('modalActions');
-
-      titleEl.textContent = title;
-      titleEl.classList.toggle('danger', Boolean(opts.danger));
+      const titleEl = document.getElementById('modalTitle'); const okBtn = document.getElementById('modalOkBtn'); const cancelBtn = document.getElementById('modalCancelBtn'); const actionsEl = document.getElementById('modalActions');
+      titleEl.textContent = title; titleEl.classList.toggle('danger', Boolean(opts.danger));
       document.getElementById('modalMsg').textContent = message;
-      okBtn.textContent = opts.okText || 'OK';
-      okBtn.className = opts.danger ? 'btn btn-danger' : 'btn btn-primary';
-
-      if (opts.showCancel) {
-        cancelBtn.style.display = 'inline-flex';
-        cancelBtn.textContent = opts.cancelText || 'Cancel';
-        actionsEl.classList.add('two');
-        cancelBtn.onclick = () => {
-          document.getElementById('modalBackdrop').classList.remove('show');
-          if (typeof opts.onCancel === 'function') opts.onCancel();
-        };
-      } else {
-        cancelBtn.style.display = 'none';
-        actionsEl.classList.remove('two');
-      }
-
-      okBtn.onclick = () => {
-        document.getElementById('modalBackdrop').classList.remove('show');
-        if (typeof onOk === 'function') onOk();
-      };
+      okBtn.textContent = opts.okText || 'OK'; okBtn.className = opts.danger ? 'btn btn-danger' : 'btn btn-primary';
+      if (opts.showCancel) { cancelBtn.style.display = 'inline-flex'; cancelBtn.textContent = opts.cancelText || 'Cancel'; actionsEl.classList.add('two'); cancelBtn.onclick = () => { document.getElementById('modalBackdrop').classList.remove('show'); if (typeof opts.onCancel === 'function') opts.onCancel(); }; }
+      else { cancelBtn.style.display = 'none'; actionsEl.classList.remove('two'); }
+      okBtn.onclick = () => { document.getElementById('modalBackdrop').classList.remove('show'); if (typeof onOk === 'function') onOk(); };
       document.getElementById('modalBackdrop').classList.add('show');
     }
 
-    function openDrawer() {
-      document.getElementById('drawerBackdrop').classList.add('show');
-      document.getElementById('drawer').classList.add('open');
-    }
-    function closeDrawer() {
-      document.getElementById('drawerBackdrop').classList.remove('show');
-      document.getElementById('drawer').classList.remove('open');
-    }
-
-    function syncThemeColor() {
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', '#ffffff');
-    }
-
+    function openDrawer() { document.getElementById('drawerBackdrop').classList.add('show'); document.getElementById('drawer').classList.add('open'); }
+    function closeDrawer() { document.getElementById('drawerBackdrop').classList.remove('show'); document.getElementById('drawer').classList.remove('open'); }
     function syncBottomNav(viewName) {
       const bnav = document.getElementById('bottomNav');
       const appViews = ['home', 'referral', 'history', 'profile', 'activate', 'withdraw'];
-      const isAppView = Boolean(state.user) && appViews.includes(viewName);
-      bnav.classList.toggle('show', isAppView);
-      document.querySelectorAll('#bottomNav .bnav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.bnav === viewName);
-      });
+      bnav.classList.toggle('show', Boolean(state.user) && appViews.includes(viewName));
+      document.querySelectorAll('#bottomNav .bnav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.bnav === viewName));
     }
 
     function activateView(name) {
-      syncThemeColor();
       syncBottomNav(name);
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      const target = document.getElementById('view-' + name);
-      if (target) target.classList.add('active');
-      document.querySelectorAll('#drawer .nav-item').forEach(n => {
-        n.classList.toggle('active', n.dataset.nav === name);
-      });
+      const target = document.getElementById('view-' + name); if (target) target.classList.add('active');
+      document.querySelectorAll('#drawer .nav-item').forEach(n => n.classList.toggle('active', n.dataset.nav === name));
       if (name === 'reg-details') ensureGoogleClient();
-      if (name === 'home') {
-        if (state.user) {
-          renderHome();
-          refreshDashboard(false);
-        } else {
-          syncBottomNav('auth-phone');
-          activateView('auth-phone');
-        }
-      }
+      if (name === 'home') { if (state.user) { renderHome(); refreshDashboard(false); } else { syncBottomNav('auth-phone'); activateView('auth-phone'); } }
       if (name === 'activate') renderActivateView();
       if (name === 'withdraw') renderWithdrawView();
-      if (name === 'referral') renderReferralView();
+      if (name === 'referral') { renderReferralView(); refreshDashboard(false); }
       if (name === 'history') renderAllHistory();
       if (name === 'profile') renderProfileView();
     }
@@ -1499,379 +801,179 @@
     function go(name, push = true) {
       closeDrawer();
       const current = state.stack[state.stack.length - 1];
-      if (push && current !== name) {
-        state.stack.push(name);
-        history.pushState({ view: name, idx: state.stack.length - 1 }, '', '#' + name);
-      } else if (!state.stack.length) {
-        state.stack.push(name);
-        history.replaceState({ view: name, idx: 0 }, '', '#' + name);
-      }
+      if (push && current !== name) { state.stack.push(name); history.pushState({ view: name, idx: state.stack.length - 1 }, '', '#' + name); }
+      else if (!state.stack.length) { state.stack.push(name); history.replaceState({ view: name, idx: 0 }, '', '#' + name); }
       activateView(name);
     }
 
     function goBack() {
-      if (document.getElementById('modalBackdrop').classList.contains('show')) {
-        document.getElementById('modalBackdrop').classList.remove('show');
-        return;
-      }
-      if (document.getElementById('drawer').classList.contains('open')) {
-        closeDrawer();
-        return;
-      }
-      if (state.stack.length > 1) {
-        history.back();
-      } else {
-        const fallback = state.user ? 'home' : 'auth-phone';
-        state.stack = [fallback];
-        activateView(fallback);
-      }
+      if (document.getElementById('modalBackdrop').classList.contains('show')) { document.getElementById('modalBackdrop').classList.remove('show'); return; }
+      if (document.getElementById('drawer').classList.contains('open')) { closeDrawer(); return; }
+      if (state.stack.length > 1) history.back();
+      else { const fallback = state.user ? 'home' : 'auth-phone'; state.stack = [fallback]; activateView(fallback); }
     }
 
     window.addEventListener('popstate', (e) => {
-      if (document.getElementById('modalBackdrop').classList.contains('show')) {
-        document.getElementById('modalBackdrop').classList.remove('show');
-        return;
-      }
-      if (document.getElementById('drawer').classList.contains('open')) {
-        closeDrawer();
-        return;
-      }
-      if (state.stack.length > 1) {
-        state.stack.pop();
-        const prev = state.stack[state.stack.length - 1];
-        activateView(prev);
-      } else {
-        const prev = (e.state && e.state.view) || (state.user ? 'home' : 'auth-phone');
-        state.stack = [prev];
-        activateView(prev);
-      }
+      if (document.getElementById('modalBackdrop').classList.contains('show')) { document.getElementById('modalBackdrop').classList.remove('show'); return; }
+      if (document.getElementById('drawer').classList.contains('open')) { closeDrawer(); return; }
+      if (state.stack.length > 1) { state.stack.pop(); activateView(state.stack[state.stack.length - 1]); }
+      else { const prev = (e.state && e.state.view) || (state.user ? 'home' : 'auth-phone'); state.stack = [prev]; activateView(prev); }
     });
 
     async function apiPost(payload) {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
+      const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
       return res.json();
     }
 
-    function normalizePhone(p) {
-      return String(p || '').replace(/\D/g, '').slice(-10);
-    }
+    function normalizePhone(p) { return String(p || '').replace(/\D/g, '').slice(-10); }
 
     async function doCheckPhone() {
       if (state.busy) return;
       const phone = normalizePhone(document.getElementById('authPhone').value);
       if (phone.length !== 10) return showAlert('Invalid Number', 'Please enter a valid 10-digit mobile number.');
-      const btn = document.getElementById('authContinueBtn');
-      state.authPhone = phone;
-      setBusy(true, 'Checking...', btn);
+      const btn = document.getElementById('authContinueBtn'); state.authPhone = phone; setBusy(true, 'Checking...', btn);
       try {
-        const data = await apiPost({ action: 'checkPhone', phone });
-        setBusy(false, '', btn);
+        const data = await apiPost({ action: 'checkPhone', phone }); setBusy(false, '', btn);
         if (data && data.ok) {
-          if (data.registered) {
-            document.getElementById('loginPhoneHint').textContent = 'Mobile: ' + phone;
-            document.getElementById('loginPass').value = '';
-            go('auth-password');
-          } else {
-            document.getElementById('regPhoneHint').textContent = 'Mobile: ' + phone;
-            resetRegStepState();
-            go('reg-details');
-          }
+          if (data.registered) { document.getElementById('loginPhoneHint').textContent = 'Mobile: ' + phone; document.getElementById('loginPass').value = ''; go('auth-password'); }
+          else { document.getElementById('regPhoneHint').textContent = 'Mobile: ' + phone; resetRegStepState(); go('reg-details'); }
           return;
         }
-        document.getElementById('loginPhoneHint').textContent = 'Mobile: ' + phone;
-        go('auth-password');
-      } catch (_) {
-        setBusy(false, '', btn);
-        document.getElementById('loginPhoneHint').textContent = 'Mobile: ' + phone;
-        go('auth-password');
-      }
+        document.getElementById('loginPhoneHint').textContent = 'Mobile: ' + phone; go('auth-password');
+      } catch (_) { setBusy(false, '', btn); document.getElementById('loginPhoneHint').textContent = 'Mobile: ' + phone; go('auth-password'); }
     }
 
-    function openForgotFromPhone() {
-      document.getElementById('forgotPhone').value = state.authPhone || normalizePhone(document.getElementById('authPhone').value);
-      go('forgot');
-    }
-
+    function openForgotFromPhone() { document.getElementById('forgotPhone').value = state.authPhone || normalizePhone(document.getElementById('authPhone').value); go('forgot'); }
     function goRegSetPassword() {
       if (!document.getElementById('regName').value.trim()) return showAlert('Required', 'Full name is required.');
       const email = document.getElementById('regEmail').value.trim();
       if (!email || email.indexOf('@') === -1) return showAlert('Invalid Email', 'Please enter a valid email address.');
       go('reg-password');
     }
-
-    function goRegConfirmPassword() {
-      const pwd = document.getElementById('regPass').value.trim();
-      if (pwd.length < 4) return showAlert('Weak Password', 'Password must be at least 4 characters.');
-      go('reg-confirm');
-    }
+    function goRegConfirmPassword() { if (document.getElementById('regPass').value.trim().length < 4) return showAlert('Weak Password', 'Password must be at least 4 characters.'); go('reg-confirm'); }
 
     async function doRegister() {
-      if (state.busy) return;
-      const btn = document.getElementById('regBtn');
-      setBusy(true, 'Creating account...', btn);
+      if (state.busy) return; const btn = document.getElementById('regBtn'); setBusy(true, 'Creating account...', btn);
       try {
-        const data = await apiPost({
-          action: 'register',
-          phone: state.authPhone || normalizePhone(document.getElementById('authPhone').value),
-          name: document.getElementById('regName').value,
-          email: document.getElementById('regEmail').value,
-          password: document.getElementById('regPass').value,
-          confirmPassword: document.getElementById('regConfirm').value,
-          referralCode: document.getElementById('regRef').value
-        });
+        const data = await apiPost({ action: 'register', phone: state.authPhone || normalizePhone(document.getElementById('authPhone').value), name: document.getElementById('regName').value, email: document.getElementById('regEmail').value, password: document.getElementById('regPass').value, confirmPassword: document.getElementById('regConfirm').value, referralCode: document.getElementById('regRef').value });
         setBusy(false, '', btn);
         if (!data.ok) return showAlert('Registration Failed', data.message);
-        state.user = data.user;
-        localStorage.setItem('ef_user', JSON.stringify(data.user));
-        showAlert('Success', 'Your account has been created.', () => {
-          state.stack = [];
-          go('home');
-        });
-      } catch (e) {
-        setBusy(false, '', btn);
-        showAlert('Network Error', 'Unable to connect to the server.');
-      }
+        state.user = data.user; localStorage.setItem('ef_user', JSON.stringify(data.user));
+        showAlert('Success', 'Your account has been created.', () => { state.stack = []; go('home'); });
+      } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
     }
 
     async function doLogin() {
-      if (state.busy) return;
-      const btn = document.getElementById('loginBtn');
-      setBusy(true, 'Signing in...', btn);
+      if (state.busy) return; const btn = document.getElementById('loginBtn'); setBusy(true, 'Signing in...', btn);
       try {
-        const data = await apiPost({
-          action: 'login',
-          phone: state.authPhone || normalizePhone(document.getElementById('authPhone').value),
-          password: document.getElementById('loginPass').value
-        });
+        const data = await apiPost({ action: 'login', phone: state.authPhone || normalizePhone(document.getElementById('authPhone').value), password: document.getElementById('loginPass').value });
         setBusy(false, '', btn);
         if (!data.ok) return showAlert('Login Failed', data.message);
-        state.user = data.user;
-        state.settings = data.settings;
-        localStorage.setItem('ef_user', JSON.stringify(data.user));
-        localStorage.setItem('ef_settings', JSON.stringify(data.settings));
-        state.stack = [];
-        go('home');
-      } catch (e) {
-        setBusy(false, '', btn);
-        showAlert('Network Error', 'Unable to connect to the server.');
-      }
+        state.user = data.user; state.settings = data.settings; state.referrals = data.referrals || [];
+        localStorage.setItem('ef_user', JSON.stringify(data.user)); localStorage.setItem('ef_settings', JSON.stringify(data.settings)); localStorage.setItem('ef_referrals', JSON.stringify(state.referrals));
+        state.stack = []; go('home');
+      } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
     }
 
     async function doForgotPassword() {
-      if (state.busy) return;
-      const btn = document.getElementById('forgotBtn');
-      setBusy(true, 'Sending email...', btn);
+      if (state.busy) return; const btn = document.getElementById('forgotBtn'); setBusy(true, 'Sending email...', btn);
       try {
-        const data = await apiPost({
-          action: 'forgotPassword',
-          phone: document.getElementById('forgotPhone').value
-        });
-        setBusy(false, '', btn);
-        showAlert(data.ok ? 'Email Sent' : 'Alert', data.message, () => {
-          if (data.ok) { document.getElementById('forgotPhone').value = ''; go('auth-password'); }
-        });
-      } catch (e) {
-        setBusy(false, '', btn);
-        showAlert('Network Error', 'Unable to connect to the server.');
-      }
+        const data = await apiPost({ action: 'forgotPassword', phone: document.getElementById('forgotPhone').value });
+        setBusy(false, '', btn); showAlert(data.ok ? 'Email Sent' : 'Alert', data.message, () => { if (data.ok) { document.getElementById('forgotPhone').value = ''; go('auth-password'); } });
+      } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
     }
 
     function renderProfileView() {
       const u = state.user || {};
-      document.getElementById('pName').textContent = u.Name || '-';
-      document.getElementById('pPhone').textContent = 'Mobile: ' + (u.Phone || '-');
-      document.getElementById('pEmail').textContent = 'Email: ' + (u.Email || '-');
-
-      const badge = document.getElementById('bankBadge');
-      const summary = document.getElementById('bankCardSummary');
+      document.getElementById('pName').textContent = u.Name || '-'; document.getElementById('pPhone').textContent = 'Mobile: ' + (u.Phone || '-'); document.getElementById('pEmail').textContent = 'Email: ' + (u.Email || '-');
+      const badge = document.getElementById('bankBadge'); const summary = document.getElementById('bankCardSummary');
       const verified = String(u.Bank_Verified || '').toUpperCase() === 'YES' || String(u.Bank_Status || '').toUpperCase() === 'APPROVED';
-
-      if (verified) {
-        badge.className = 'verified-tick';
-        badge.textContent = '✓ Verified';
-      } else if (u.Bank_Status === 'PENDING') {
-        badge.className = 'badge b-pending';
-        badge.textContent = 'PENDING';
-      } else if (u.Bank_Status === 'REJECTED') {
-        badge.className = 'badge b-bad';
-        badge.textContent = 'REJECTED';
-      } else {
-        badge.className = 'badge b-pending';
-        badge.textContent = 'NOT ADDED';
-      }
-
-      if (u.Bank_Account || u.Bank_UPI) {
-        summary.innerHTML = `
-          <div><b>Holder:</b> ${u.Bank_Holder || '-'}</div>
-          <div><b>Account:</b> ${u.Bank_Account || '-'}</div>
-          <div><b>IFSC:</b> ${u.Bank_IFSC || '-'}</div>
-          <div><b>Bank:</b> ${u.Bank_Name || '-'}</div>
-          <div><b>UPI ID:</b> ${u.Bank_UPI || '-'}</div>
-        `;
-      } else {
-        summary.textContent = 'No verified bank account added yet.';
-      }
-
-      document.getElementById('bHolder').value = u.Bank_Holder || '';
-      document.getElementById('bAccount').value = u.Bank_Account || '';
-      document.getElementById('bIfsc').value = u.Bank_IFSC || '';
-      document.getElementById('bName').value = u.Bank_Name || '';
-      document.getElementById('bUpi').value = u.Bank_UPI || '';
+      if (verified) { badge.className = 'verified-tick'; badge.textContent = '✓ Verified'; }
+      else if (u.Bank_Status === 'PENDING') { badge.className = 'badge b-pending'; badge.textContent = 'PENDING'; }
+      else if (u.Bank_Status === 'REJECTED') { badge.className = 'badge b-bad'; badge.textContent = 'REJECTED'; }
+      else { badge.className = 'badge b-pending'; badge.textContent = 'NOT ADDED'; }
+      summary.innerHTML = (u.Bank_Account || u.Bank_UPI) ? `<div><b>Holder:</b> ${u.Bank_Holder || '-'}</div><div><b>Account:</b> ${u.Bank_Account || '-'}</div><div><b>IFSC:</b> ${u.Bank_IFSC || '-'}</div><div><b>Bank:</b> ${u.Bank_Name || '-'}</div><div><b>UPI ID:</b> ${u.Bank_UPI || '-'}</div>` : 'No verified bank account added yet.';
+      document.getElementById('bHolder').value = u.Bank_Holder || ''; document.getElementById('bAccount').value = u.Bank_Account || ''; document.getElementById('bIfsc').value = u.Bank_IFSC || ''; document.getElementById('bName').value = u.Bank_Name || ''; document.getElementById('bUpi').value = u.Bank_UPI || '';
     }
 
-    function toggleBankForm(show) {
-      document.getElementById('bankFormBox').style.display = show ? 'block' : 'none';
-    }
+    function toggleBankForm(show) { document.getElementById('bankFormBox').style.display = show ? 'block' : 'none'; }
 
     async function doSubmitBank() {
-      if (state.busy) return;
-      const btn = document.getElementById('bankBtn');
-      setBusy(true, 'Submitting KYC...', btn);
+      if (state.busy) return; const btn = document.getElementById('bankBtn'); setBusy(true, 'Submitting KYC...', btn);
       try {
-        const data = await apiPost({
-          action: 'submitBankDetails',
-          userId: state.user.User_ID,
-          bankHolder: document.getElementById('bHolder').value,
-          bankAccount: document.getElementById('bAccount').value,
-          bankIfsc: document.getElementById('bIfsc').value,
-          bankName: document.getElementById('bName').value,
-          bankUpi: document.getElementById('bUpi').value
-        });
+        const data = await apiPost({ action: 'submitBankDetails', userId: state.user.User_ID, bankHolder: document.getElementById('bHolder').value, bankAccount: document.getElementById('bAccount').value, bankIfsc: document.getElementById('bIfsc').value, bankName: document.getElementById('bName').value, bankUpi: document.getElementById('bUpi').value });
         setBusy(false, '', btn);
         if (!data.ok) return showAlert('Alert', data.message);
-        state.user = data.user;
-        localStorage.setItem('ef_user', JSON.stringify(data.user));
-        toggleBankForm(false);
-        renderProfileView();
-        showAlert('Submitted', data.message);
-      } catch (e) {
-        setBusy(false, '', btn);
-        showAlert('Network Error', 'Unable to connect to the server.');
-      }
+        state.user = data.user; localStorage.setItem('ef_user', JSON.stringify(data.user));
+        toggleBankForm(false); renderProfileView(); showAlert('Submitted', data.message);
+      } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
     }
 
     async function doChangePassword() {
-      if (state.busy) return;
-      const btn = document.getElementById('cpBtn');
-      setBusy(true, 'Updating...', btn);
+      if (state.busy) return; const btn = document.getElementById('cpBtn'); setBusy(true, 'Updating...', btn);
       try {
-        const data = await apiPost({
-          action: 'changePassword',
-          userId: state.user.User_ID,
-          currentPassword: document.getElementById('cpCurrent').value,
-          newPassword: document.getElementById('cpNew').value,
-          confirmPassword: document.getElementById('cpConfirm').value
-        });
+        const data = await apiPost({ action: 'changePassword', userId: state.user.User_ID, currentPassword: document.getElementById('cpCurrent').value, newPassword: document.getElementById('cpNew').value, confirmPassword: document.getElementById('cpConfirm').value });
         setBusy(false, '', btn);
-        showAlert(data.ok ? 'Updated' : 'Alert', data.message, () => {
-          if (data.ok) {
-            document.getElementById('cpCurrent').value = '';
-            document.getElementById('cpNew').value = '';
-            document.getElementById('cpConfirm').value = '';
-          }
-        });
-      } catch (e) {
-        setBusy(false, '', btn);
-        showAlert('Network Error', 'Unable to connect to the server.');
-      }
+        showAlert(data.ok ? 'Updated' : 'Alert', data.message, () => { if (data.ok) { document.getElementById('cpCurrent').value = ''; document.getElementById('cpNew').value = ''; document.getElementById('cpConfirm').value = ''; } });
+      } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
     }
 
-    function hasDashboardChanged(prevUser, prevSettings, prevHistory, nextUser, nextSettings, nextHistory) {
-      return (
-        JSON.stringify(prevUser || {}) !== JSON.stringify(nextUser || {}) ||
+    function hasDashboardChanged(prevUser, prevSettings, prevHistory, prevRefs, nextUser, nextSettings, nextHistory, nextRefs) {
+      return JSON.stringify(prevUser || {}) !== JSON.stringify(nextUser || {}) ||
         JSON.stringify(prevSettings || {}) !== JSON.stringify(nextSettings || {}) ||
-        JSON.stringify(prevHistory || []) !== JSON.stringify(nextHistory || [])
-      );
+        JSON.stringify(prevHistory || []) !== JSON.stringify(nextHistory || []) ||
+        JSON.stringify(prevRefs || []) !== JSON.stringify(nextRefs || []);
     }
 
     async function refreshDashboard(manualSpin = false) {
       if (!state.user || state.syncing) return;
-      const rBtn = document.getElementById('refreshBtn');
-      state.syncing = true;
-      if (manualSpin) {
-        rBtn.classList.add('spinning');
-        rBtn.disabled = true;
-      }
+      const rBtn = document.getElementById('refreshBtn'); state.syncing = true;
+      if (manualSpin && rBtn) { rBtn.classList.add('spinning'); rBtn.disabled = true; }
       try {
         const data = await apiPost({ action: 'dashboard', userId: state.user.User_ID });
         if (data && data.ok) {
           const nextHistory = data.history || [];
-          const changed = hasDashboardChanged(
-            state.user, state.settings, state.history,
-            data.user, data.settings, nextHistory
-          );
-          state.user = data.user;
-          state.settings = data.settings;
-          state.history = nextHistory;
+          const nextRefs = data.referrals || [];
+          const changed = hasDashboardChanged(state.user, state.settings, state.history, state.referrals, data.user, data.settings, nextHistory, nextRefs);
+          state.user = data.user; state.settings = data.settings; state.history = nextHistory; state.referrals = nextRefs;
           localStorage.setItem('ef_user', JSON.stringify(data.user));
           localStorage.setItem('ef_settings', JSON.stringify(data.settings));
           localStorage.setItem('ef_history', JSON.stringify(nextHistory));
-          if (changed || manualSpin) renderHome();
+          localStorage.setItem('ef_referrals', JSON.stringify(nextRefs));
+          if (changed || manualSpin) {
+            renderHome();
+            renderReferralView();
+          }
         }
       } catch (_) {}
       state.syncing = false;
-      if (manualSpin) {
-        rBtn.classList.remove('spinning');
-        rBtn.disabled = false;
-      }
+      if (manualSpin && rBtn) { rBtn.classList.remove('spinning'); rBtn.disabled = false; }
     }
 
     function syncHomePkgButton(status) {
       const btn = document.getElementById('homePkgBtn');
       const isActive = String(status || '').toUpperCase() === 'ACTIVE';
       btn.className = 'btn btn-active-pkg';
-      if (isActive) {
-        btn.innerHTML = '<span class="status-dot"></span><span>Package Active</span>';
-      } else {
-        btn.textContent = 'Activate Package';
-      }
+      btn.innerHTML = isActive ? '<span class="status-dot"></span><span>Package Active</span>' : 'Activate Package';
     }
 
     function onHomePkgClick() {
       const u = state.user || {};
       if (String(u.Package_Status || '').toUpperCase() === 'ACTIVE') {
-        showAlert('Package Active', [
-          `Status: ${u.Package_Status || 'ACTIVE'}`,
-          `Cycle: ${u.Activation_Count || 0}`,
-          `Daily Credit (00:00 IST): ₹${Number(u.Locked_Daily_Earning || 0)}`,
-          `Active Date: ${u.Active_Date || '-'}`,
-          `Expiry Date: ${u.Expiry_Date || '-'}`,
-          `Cycle Referrals: ${u.Cycle_Referrals || 0}`
-        ].join('\n'));
+        showAlert('Package Active', [`Status: ${u.Package_Status || 'ACTIVE'}`, `Cycle: ${u.Activation_Count || 0}`, `Daily Credit (00:00 IST): ₹${Number(u.Locked_Daily_Earning || 0)}`, `Active Date: ${u.Active_Date || '-'}`, `Expiry Date: ${u.Expiry_Date || '-'}`, `Cycle Referrals: ${u.Cycle_Referrals || 0}`].join('\n'));
         return;
       }
       go('activate');
     }
 
-    function getReferralReward() {
-      const s = state.settings || {};
-      return Number(s.Referral_Commission) || 100;
-    }
-
-    function getReferralLink() {
-      const u = state.user || {};
-      return `${location.origin}${location.pathname}?ref=${encodeURIComponent(u.User_ID || '')}`;
-    }
-
-    function isBankTxn(t) {
-      const type = String((t && t.Type) || '').toUpperCase();
-      return type.includes('BANK') || type.includes('KYC');
-    }
-
-    function getVisibleHistory() {
-      return (state.history || []).filter(t => !isBankTxn(t));
-    }
+    function getReferralReward() { return Number((state.settings && state.settings.Referral_Commission) || 100); }
+    function getReferralLink() { return `${location.origin}${location.pathname}?ref=${encodeURIComponent((state.user && state.user.User_ID) || '')}`; }
+    function isBankTxn(t) { const type = String((t && t.Type) || '').toUpperCase(); return type.includes('BANK') || type.includes('KYC'); }
+    function getVisibleHistory() { return (state.history || []).filter(t => !isBankTxn(t)); }
 
     function renderHome() {
-      const u = state.user;
-      if (!u) return;
-      const reward = getReferralReward();
-      document.getElementById('homeSkel').style.display = 'none';
-      document.getElementById('homeBody').style.display = 'block';
+      const u = state.user; if (!u) return; const reward = getReferralReward();
+      document.getElementById('homeSkel').style.display = 'none'; document.getElementById('homeBody').style.display = 'block';
       document.getElementById('homeUserName').textContent = u.Name;
       document.getElementById('hWallet').textContent = '₹' + Number(u.Wallet_Balance || 0);
       document.getElementById('hPkgStatus').textContent = u.Package_Status || 'INACTIVE';
@@ -1880,177 +982,99 @@
       syncHomePkgButton(u.Package_Status);
       document.getElementById('refBannerPill').textContent = `₹${reward} BONUS`;
       document.getElementById('refBannerReward').textContent = `Earn ₹${reward} per referral`;
-
-      const visibleTxns = getVisibleHistory();
-      const listHtml = visibleTxns.slice(0, 4).map(txnRowHtml).join('') || '<p style="color:var(--text);font-size:13px;">No transactions yet.</p>';
-      document.getElementById('homeTxns').innerHTML = listHtml;
-
-      if (u.Package_Status === 'EXPIRED') {
-        showAlert('Package Expired', 'Your package has expired. Tap OK to activate a new package.', () => go('activate'));
-      }
+      document.getElementById('homeTxns').innerHTML = getVisibleHistory().slice(0, 4).map(txnRowHtml).join('') || '<p style="color:var(--text);font-size:13px;">No transactions yet.</p>';
+      if (u.Package_Status === 'EXPIRED') showAlert('Package Expired', 'Your package has expired. Tap OK to activate a new package.', () => go('activate'));
     }
 
     async function shareReferral() {
-      const reward = getReferralReward();
-      const link = getReferralLink();
-      const message =
-        `Join EarnFlow and earn ₹${reward} referral bonus!\n` +
-        `Start with your invite link 👇\n` +
-        `${link}`;
-
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: 'EarnFlow Invite',
-            text: message
-          });
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
-      }
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try { await navigator.clipboard.writeText(message); } catch (_) {}
-      }
+      const reward = getReferralReward(); const link = getReferralLink();
+      const message = `Join EarnFlow and earn ₹${reward} referral bonus!\nStart with your invite link 👇\n${link}`;
+      if (navigator.share) { try { await navigator.share({ title: 'EarnFlow Invite', text: message }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
+      if (navigator.clipboard && navigator.clipboard.writeText) { try { await navigator.clipboard.writeText(message); } catch (_) {} }
       showAlert('Invite Ready', `Share message copied to clipboard:\n\n${message}`);
     }
 
     function txnRowHtml(t) {
       const cls = t.Status === 'SUCCESSFUL' ? 'b-ok' : (t.Status === 'REJECTED' ? 'b-bad' : 'b-pending');
       const label = t.Status === 'PENDING' ? 'PROCESSING' : t.Status;
-      return `
-        <div class="txn-item">
-          <div>
-            <div class="txn-type">${t.Type}</div>
-            <div class="txn-meta">${t.Requested_At || ''}</div>
-          </div>
-          <div class="txn-right">
-            <div class="txn-amt">₹${t.Amount}</div>
-            <span class="badge ${cls}">${label}</span>
-          </div>
-        </div>
-      `;
+      return `<div class="txn-item"><div><div class="txn-type">${t.Type}</div><div class="txn-meta">${t.Requested_At || ''}</div></div><div class="txn-right"><div class="txn-amt">₹${t.Amount}</div><span class="badge ${cls}">${label}</span></div></div>`;
     }
 
-    function renderAllHistory() {
-      const visibleTxns = getVisibleHistory();
-      document.getElementById('allTxns').innerHTML = visibleTxns.map(txnRowHtml).join('') || '<p style="color:var(--text);">No records found.</p>';
-    }
+    function renderAllHistory() { document.getElementById('allTxns').innerHTML = getVisibleHistory().map(txnRowHtml).join('') || '<p style="color:var(--text);">No records found.</p>'; }
 
     function renderActivateView() {
       const s = state.settings || { Package_Price: 500, Admin_UPI: 'yourupi@ybl' };
-      document.getElementById('actPrice').textContent = '₹' + s.Package_Price;
-      document.getElementById('actUpiText').textContent = 'UPI: ' + s.Admin_UPI;
-      const upiUrl = `upi://pay?pa=${encodeURIComponent(s.Admin_UPI)}&pn=EarnFlow&am=${s.Package_Price}&cu=INR`;
-      document.getElementById('actQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUrl)}`;
+      document.getElementById('actPrice').textContent = '₹' + s.Package_Price; document.getElementById('actUpiText').textContent = 'UPI: ' + s.Admin_UPI;
+      document.getElementById('actQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(`upi://pay?pa=${encodeURIComponent(s.Admin_UPI)}&pn=EarnFlow&am=${s.Package_Price}&cu=INR`)}`;
     }
 
     async function doActivateRequest() {
-      if (state.busy) return;
-      const btn = document.getElementById('actSubmitBtn');
-      setBusy(true, 'Submitting UTR...', btn);
+      if (state.busy) return; const btn = document.getElementById('actSubmitBtn'); setBusy(true, 'Submitting UTR...', btn);
       try {
-        const data = await apiPost({
-          action: 'requestActivation',
-          userId: state.user.User_ID,
-          utr: document.getElementById('actUtr').value
-        });
+        const data = await apiPost({ action: 'requestActivation', userId: state.user.User_ID, utr: document.getElementById('actUtr').value });
         setBusy(false, '', btn);
-        showAlert(data.ok ? 'Submitted' : 'Alert', data.message, () => {
-          if (data.ok) {
-            document.getElementById('actUtr').value = '';
-            refreshDashboard(false);
-            go('home');
-          }
-        });
-      } catch (e) {
-        setBusy(false, '', btn);
-        showAlert('Network Error', 'Unable to connect to the server.');
-      }
+        showAlert(data.ok ? 'Submitted' : 'Alert', data.message, () => { if (data.ok) { document.getElementById('actUtr').value = ''; refreshDashboard(false); go('home'); } });
+      } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
     }
 
-    function getUserPayoutDest(u) {
-      return (u && (u.Bank_UPI || u.Bank_Account)) || '';
-    }
-
+    function getUserPayoutDest(u) { return (u && (u.Bank_UPI || u.Bank_Account)) || ''; }
     function renderWithdrawView() {
-      const u = state.user || {};
-      const s = state.settings || { Min_Withdrawal: 200, Withdrawal_Multiple: 100 };
-      const dest = getUserPayoutDest(u);
+      const u = state.user || {}; const s = state.settings || { Min_Withdrawal: 200, Withdrawal_Multiple: 100 }; const dest = getUserPayoutDest(u);
       document.getElementById('wdlBal').textContent = '₹' + Number(u.Wallet_Balance || 0);
       document.getElementById('wdlRulesText').textContent = `Min ₹${s.Min_Withdrawal} • ₹${s.Withdrawal_Multiple} multiple`;
       document.getElementById('wdlDestText').textContent = dest ? `${dest} (from Profile)` : 'Add Bank / UPI ID in Profile first';
     }
 
     async function doWithdraw() {
-      if (state.busy) return;
-      const u = state.user || {};
-      const dest = getUserPayoutDest(u);
-      if (!dest) {
-        return showAlert('Bank Details Required', 'Please add your Bank or UPI ID in Profile before withdrawing.', () => go('profile'));
-      }
-      const btn = document.getElementById('wdlBtn');
-      setBusy(true, 'Submitting...', btn);
+      if (state.busy) return; const u = state.user || {}; const dest = getUserPayoutDest(u);
+      if (!dest) return showAlert('Bank Details Required', 'Please add your Bank or UPI ID in Profile before withdrawing.', () => go('profile'));
+      const btn = document.getElementById('wdlBtn'); setBusy(true, 'Submitting...', btn);
       try {
-        const data = await apiPost({
-          action: 'requestWithdraw',
-          userId: u.User_ID,
-          amount: Number(document.getElementById('wdlAmt').value),
-          upiId: dest
-        });
+        const data = await apiPost({ action: 'requestWithdraw', userId: u.User_ID, amount: Number(document.getElementById('wdlAmt').value), upiId: dest });
         setBusy(false, '', btn);
-        if (!data.ok && data.code === 'ACTIVATE_REQUIRED') {
-          return showAlert('Package Required', data.message, () => go('referral'));
-        }
-        showAlert(data.ok ? 'Processing' : 'Alert', data.message, () => {
-          if (data.ok) {
-            document.getElementById('wdlAmt').value = '';
-            refreshDashboard(false);
-            go('home');
-          }
-        });
-      } catch (e) {
-        setBusy(false, '', btn);
-        showAlert('Network Error', 'Unable to connect to the server.');
-      }
+        if (!data.ok && data.code === 'ACTIVATE_REQUIRED') return showAlert('Package Required', data.message, () => go('referral'));
+        showAlert(data.ok ? 'Processing' : 'Alert', data.message, () => { if (data.ok) { document.getElementById('wdlAmt').value = ''; refreshDashboard(false); go('home'); } });
+      } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
     }
 
     function renderReferralView() {
-      const u = state.user || {};
-      const reward = getReferralReward();
-      const link = getReferralLink();
+      const u = state.user || {}; const reward = getReferralReward(); const refs = Array.isArray(state.referrals) ? state.referrals : [];
       document.getElementById('refPagePill').textContent = `₹${reward} BONUS`;
       document.getElementById('refCodeText').textContent = u.User_ID || '-';
-      document.getElementById('refLinkText').textContent = link;
+      document.getElementById('refLinkText').textContent = getReferralLink();
       document.getElementById('refTotal').textContent = u.Active_Referrals || 0;
-      document.getElementById('refCycle').textContent = u.Cycle_Referrals || 0;
+      document.getElementById('refRegisteredTotal').textContent = refs.length;
+
+      document.getElementById('referralListBox').innerHTML = refs.map(r => {
+        const isPaid = r.Bonus_Status === 'BONUS_PAID' || String(r.Package_Status || '').toUpperCase() === 'ACTIVE';
+        const badgeCls = isPaid ? 'b-ok' : 'b-pending';
+        const statusText = isPaid ? `ACTIVE • +₹${reward}` : 'INACTIVE • No Bonus';
+        return `
+          <div class="txn-item">
+            <div>
+              <div class="txn-type">${r.Name || '-'} • ${r.User_ID || '-'}</div>
+              <div class="txn-meta">Phone: ${r.Phone || '-'} • ${r.Created_At || ''}</div>
+            </div>
+            <div class="txn-right">
+              <span class="badge ${badgeCls}">${statusText}</span>
+            </div>
+          </div>
+        `;
+      }).join('') || '<p style="font-size:12px;color:var(--text);">No referrals yet.</p>';
     }
 
     function confirmLogout() {
       closeDrawer();
-      showAlert(
-        'Logout',
-        'Are you sure you want to log out of your account?',
-        () => {
-          localStorage.removeItem('ef_user');
-          localStorage.removeItem('ef_history');
-          state.user = null;
-          state.history = [];
-          state.stack = ['auth-phone'];
-          history.replaceState({ view: 'auth-phone', idx: 0 }, '', '#auth-phone');
-          activateView('auth-phone');
-        },
-        { danger: true, okText: 'Logout', showCancel: true, cancelText: 'Cancel' }
-      );
+      showAlert('Logout', 'Are you sure you want to log out of your account?', () => {
+        localStorage.removeItem('ef_user'); localStorage.removeItem('ef_history'); localStorage.removeItem('ef_referrals');
+        state.user = null; state.history = []; state.referrals = []; state.stack = ['auth-phone'];
+        history.replaceState({ view: 'auth-phone', idx: 0 }, '', '#auth-phone'); activateView('auth-phone');
+      }, { danger: true, okText: 'Logout', showCancel: true, cancelText: 'Cancel' });
     }
 
-    // Admin
     function switchAdminTab(tabName) {
       state.adminTab = tabName;
-      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.atab === tabName);
-      });
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.atab === tabName));
       document.getElementById('adminTab-requests').style.display = tabName === 'requests' ? 'block' : 'none';
       document.getElementById('adminTab-users').style.display = tabName === 'users' ? 'block' : 'none';
       document.getElementById('adminTab-settings').style.display = tabName === 'settings' ? 'block' : 'none';
@@ -2061,168 +1085,57 @@
       document.getElementById('adminAllUsers').innerHTML = list.map(u => {
         const status = String(u.Package_Status || 'INACTIVE').toUpperCase();
         const badgeCls = status === 'ACTIVE' ? 'b-ok' : (status === 'EXPIRED' ? 'b-bad' : 'b-pending');
-        return `
-          <div class="txn-item">
-            <div>
-              <b>${u.Name || '-'}</b> • ${u.User_ID || '-'}
-              <div class="txn-meta">Phone: ${u.Phone || '-'} | Cycle: ${u.Activation_Count || 0} | Refs: ${u.Cycle_Referrals || 0}</div>
-            </div>
-            <div class="txn-right">
-              <div class="txn-amt">₹${Number(u.Wallet_Balance || 0)}</div>
-              <span class="badge ${badgeCls}">${status}</span>
-            </div>
-          </div>
-        `;
+        return `<div class="txn-item"><div><b>${u.Name || '-'}</b> • ${u.User_ID || '-'}<div class="txn-meta">Phone: ${u.Phone || '-'} | Cycle: ${u.Activation_Count || 0} | Refs: ${u.Cycle_Referrals || 0}</div></div><div class="txn-right"><div class="txn-amt">₹${Number(u.Wallet_Balance || 0)}</div><span class="badge ${badgeCls}">${status}</span></div></div>`;
       }).join('') || '<p style="font-size:12px;color:var(--text);">No users found</p>';
     }
 
     function lockAdminPanel() {
-      state.adminUser = '';
-      state.adminSecret = '';
-      document.getElementById('adminSecretInput').value = '';
-      document.getElementById('adminPanelBody').style.display = 'none';
-      document.getElementById('adminLockBtn').style.display = 'none';
-      document.getElementById('adminAuthBox').style.display = 'block';
-      switchAdminTab('requests');
+      state.adminUser = ''; state.adminSecret = ''; document.getElementById('adminSecretInput').value = '';
+      document.getElementById('adminPanelBody').style.display = 'none'; document.getElementById('adminLockBtn').style.display = 'none';
+      document.getElementById('adminAuthBox').style.display = 'block'; switchAdminTab('requests');
     }
 
     async function loadAdminPanel() {
-      if (state.busy) return;
-      const btn = document.getElementById('adminUnlockBtn');
-      const uVal = document.getElementById('adminUserInput').value.trim();
-      const pVal = document.getElementById('adminSecretInput').value.trim();
-      setBusy(true, 'Verifying...', btn);
-      let data;
-      try {
-        data = await apiPost({ action: 'adminGetPending', adminUser: uVal, adminSecret: pVal });
-      } catch (_) {
-        setBusy(false, '', btn);
-        return showAlert('Network Error', 'Unable to connect to the server.');
-      }
-      setBusy(false, '', btn);
-      if (!data.ok) return showAlert('Unauthorized', data.message);
+      if (state.busy) return; const btn = document.getElementById('adminUnlockBtn');
+      const uVal = document.getElementById('adminUserInput').value.trim(); const pVal = document.getElementById('adminSecretInput').value.trim();
+      setBusy(true, 'Verifying...', btn); let data;
+      try { data = await apiPost({ action: 'adminGetPending', adminUser: uVal, adminSecret: pVal }); }
+      catch (_) { setBusy(false, '', btn); return showAlert('Network Error', 'Unable to connect to the server.'); }
+      setBusy(false, '', btn); if (!data.ok) return showAlert('Unauthorized', data.message);
 
-      state.adminUser = uVal;
-      state.adminSecret = pVal;
-      document.getElementById('adminAuthBox').style.display = 'none';
-      document.getElementById('adminPanelBody').style.display = 'block';
-      document.getElementById('adminLockBtn').style.display = 'inline-flex';
+      state.adminUser = uVal; state.adminSecret = pVal;
+      document.getElementById('adminAuthBox').style.display = 'none'; document.getElementById('adminPanelBody').style.display = 'block'; document.getElementById('adminLockBtn').style.display = 'inline-flex';
       switchAdminTab(state.adminTab || 'requests');
 
       const s = data.settings;
-      sPrice.value = s.Package_Price; sDaily.value = s.Daily_Earning; sDays.value = s.Validity_Days;
-      sRef.value = s.Referral_Commission; sMinRef.value = s.Min_Referrals_Withdraw;
-      sMinWdl.value = s.Min_Withdrawal; sMult.value = s.Withdrawal_Multiple;
-      sStatus.value = s.Withdrawal_Status; sUpi.value = s.Admin_UPI;
-      sAdminUser.value = s.Admin_User || uVal; sAdminPass.value = s.Admin_Password || pVal;
+      sPrice.value = s.Package_Price; sDaily.value = s.Daily_Earning; sDays.value = s.Validity_Days; sRef.value = s.Referral_Commission;
+      sMinRef.value = s.Min_Referrals_Withdraw; sMinWdl.value = s.Min_Withdrawal; sMult.value = s.Withdrawal_Multiple; sStatus.value = s.Withdrawal_Status;
+      sUpi.value = s.Admin_UPI; sAdminUser.value = s.Admin_User || uVal; sAdminPass.value = s.Admin_Password || pVal;
 
       const combinedRequests = [
-        ...(data.pendingActivations || []).map(a => `
-          <div class="txn-item">
-            <div><b>${a.User_ID}</b> • ₹${a.Amount}<div class="txn-meta">UTR: ${a.UTR}</div></div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-primary btn-sm" onclick="adminAct('adminApproveAct','${a.Txn_ID}',this)">Approve</button>
-              <button class="btn btn-danger btn-sm" onclick="adminAct('adminRejectAct','${a.Txn_ID}',this)">Reject</button>
-            </div>
-          </div>
-        `),
-        ...(data.pendingWithdrawals || []).map(w => `
-          <div class="txn-item">
-            <div><b>${w.User_ID}</b> • ₹${w.Amount}<div class="txn-meta">Payout: ${w.UPI_ID}</div></div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-primary btn-sm" onclick="adminWdl('adminApproveWdl','${w.Req_ID}',this)">Approve</button>
-              <button class="btn btn-danger btn-sm" onclick="adminWdl('adminRejectWdl','${w.Req_ID}',this)">Reject</button>
-            </div>
-          </div>
-        `),
-        ...(data.pendingBanks || []).map(b => `
-          <div class="txn-item">
-            <div><b>${b.User_ID}</b><div class="txn-meta">${b.Bank_Info}</div></div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-primary btn-sm" onclick="adminBank('adminApproveBank','${b.Txn_ID}',this)">Approve</button>
-              <button class="btn btn-danger btn-sm" onclick="adminBank('adminRejectBank','${b.Txn_ID}',this)">Reject</button>
-            </div>
-          </div>
-        `)
+        ...(data.pendingActivations || []).map(a => `<div class="txn-item"><div><b>${a.User_ID}</b> • ₹${a.Amount}<div class="txn-meta">UTR: ${a.UTR}</div></div><div style="display:flex;gap:6px;"><button class="btn btn-primary btn-sm" onclick="adminAct('adminApproveAct','${a.Txn_ID}',this)">Approve</button><button class="btn btn-danger btn-sm" onclick="adminAct('adminRejectAct','${a.Txn_ID}',this)">Reject</button></div></div>`),
+        ...(data.pendingWithdrawals || []).map(w => `<div class="txn-item"><div><b>${w.User_ID}</b> • ₹${w.Amount}<div class="txn-meta">Payout: ${w.UPI_ID}</div></div><div style="display:flex;gap:6px;"><button class="btn btn-primary btn-sm" onclick="adminWdl('adminApproveWdl','${w.Req_ID}',this)">Approve</button><button class="btn btn-danger btn-sm" onclick="adminWdl('adminRejectWdl','${w.Req_ID}',this)">Reject</button></div></div>`),
+        ...(data.pendingBanks || []).map(b => `<div class="txn-item"><div><b>${b.User_ID}</b><div class="txn-meta">${b.Bank_Info}</div></div><div style="display:flex;gap:6px;"><button class="btn btn-primary btn-sm" onclick="adminBank('adminApproveBank','${b.Txn_ID}',this)">Approve</button><button class="btn btn-danger btn-sm" onclick="adminBank('adminRejectBank','${b.Txn_ID}',this)">Reject</button></div></div>`)
       ];
-
-      document.getElementById('adminAllRequests').innerHTML =
-        combinedRequests.join('') || '<p style="font-size:12px;color:var(--text);">No pending requests</p>';
-
-      const usersList = data.users || data.allUsers || (state.user ? [state.user] : []);
-      renderAdminUsersList(usersList);
+      document.getElementById('adminAllRequests').innerHTML = combinedRequests.join('') || '<p style="font-size:12px;color:var(--text);">No pending requests</p>';
+      renderAdminUsersList(data.users || data.allUsers || []);
     }
 
     async function saveAdminSettings() {
-      if (state.busy) return;
-      const btn = document.getElementById('saveSettingsBtn');
-      const newUser = sAdminUser.value.trim();
-      const newPass = sAdminPass.value.trim();
-      setBusy(true, 'Saving...', btn);
+      if (state.busy) return; const btn = document.getElementById('saveSettingsBtn'); const newUser = sAdminUser.value.trim(); const newPass = sAdminPass.value.trim(); setBusy(true, 'Saving...', btn);
       try {
-        const data = await apiPost({
-          action: 'adminUpdateSettings',
-          adminUser: state.adminUser,
-          adminSecret: state.adminSecret,
-          settings: {
-            Package_Price: Number(sPrice.value), Daily_Earning: Number(sDaily.value),
-            Validity_Days: Number(sDays.value), Referral_Commission: Number(sRef.value),
-            Min_Referrals_Withdraw: Number(sMinRef.value), Min_Withdrawal: Number(sMinWdl.value),
-            Withdrawal_Multiple: Number(sMult.value), Withdrawal_Status: sStatus.value,
-            Admin_UPI: sUpi.value, Admin_User: newUser, Admin_Password: newPass
-          }
-        });
+        const data = await apiPost({ action: 'adminUpdateSettings', adminUser: state.adminUser, adminSecret: state.adminSecret, settings: { Package_Price: Number(sPrice.value), Daily_Earning: Number(sDaily.value), Validity_Days: Number(sDays.value), Referral_Commission: Number(sRef.value), Min_Referrals_Withdraw: Number(sMinRef.value), Min_Withdrawal: Number(sMinWdl.value), Withdrawal_Multiple: Number(sMult.value), Withdrawal_Status: sStatus.value, Admin_UPI: sUpi.value, Admin_User: newUser, Admin_Password: newPass } });
         setBusy(false, '', btn);
-        if (data.ok) {
-          state.adminUser = newUser;
-          state.adminSecret = newPass;
-          state.settings = data.settings;
-          localStorage.setItem('ef_settings', JSON.stringify(data.settings));
-          const reward = getReferralReward();
-          document.getElementById('refBannerPill').textContent = `₹${reward} BONUS`;
-          document.getElementById('refBannerReward').textContent = `Earn ₹${reward} per referral`;
-        }
+        if (data.ok) { state.adminUser = newUser; state.adminSecret = newPass; state.settings = data.settings; localStorage.setItem('ef_settings', JSON.stringify(data.settings)); const reward = getReferralReward(); document.getElementById('refBannerPill').textContent = `₹${reward} BONUS`; document.getElementById('refBannerReward').textContent = `Earn ₹${reward} per referral`; }
         showAlert(data.ok ? 'Saved' : 'Error', data.message);
-      } catch (_) {
-        setBusy(false, '', btn);
-        showAlert('Network Error', 'Unable to connect to the server.');
-      }
-    }
-
-    async function adminAct(action, txnId, btn) {
-      if (state.busy) return;
-      setBusy(true, 'Processing...', btn);
-      try {
-        const data = await apiPost({ action, adminUser: state.adminUser, adminSecret: state.adminSecret, txnId });
-        setBusy(false, '', btn);
-        showAlert(data.ok ? 'Done' : 'Error', data.message, loadAdminPanel);
       } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
     }
 
-    async function adminWdl(action, reqId, btn) {
-      if (state.busy) return;
-      setBusy(true, 'Processing...', btn);
-      try {
-        const data = await apiPost({ action, adminUser: state.adminUser, adminSecret: state.adminSecret, reqId });
-        setBusy(false, '', btn);
-        showAlert(data.ok ? 'Done' : 'Error', data.message, loadAdminPanel);
-      } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
-    }
+    async function adminAct(action, txnId, btn) { if (state.busy) return; setBusy(true, 'Processing...', btn); try { const data = await apiPost({ action, adminUser: state.adminUser, adminSecret: state.adminSecret, txnId }); setBusy(false, '', btn); showAlert(data.ok ? 'Done' : 'Error', data.message, loadAdminPanel); } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); } }
+    async function adminWdl(action, reqId, btn) { if (state.busy) return; setBusy(true, 'Processing...', btn); try { const data = await apiPost({ action, adminUser: state.adminUser, adminSecret: state.adminSecret, reqId }); setBusy(false, '', btn); showAlert(data.ok ? 'Done' : 'Error', data.message, loadAdminPanel); } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); } }
+    async function adminBank(action, txnId, btn) { if (state.busy) return; setBusy(true, 'Processing...', btn); try { const data = await apiPost({ action, adminUser: state.adminUser, adminSecret: state.adminSecret, txnId }); setBusy(false, '', btn); showAlert(data.ok ? 'Done' : 'Error', data.message, loadAdminPanel); } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); } }
 
-    async function adminBank(action, txnId, btn) {
-      if (state.busy) return;
-      setBusy(true, 'Processing...', btn);
-      try {
-        const data = await apiPost({ action, adminUser: state.adminUser, adminSecret: state.adminSecret, txnId });
-        setBusy(false, '', btn);
-        showAlert(data.ok ? 'Done' : 'Error', data.message, loadAdminPanel);
-      } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && state.user) refreshDashboard(false);
-    });
-
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && state.user) refreshDashboard(false); });
     window.addEventListener('load', () => {
       setTimeout(() => {
         document.getElementById('splash').classList.add('hide');
