@@ -937,7 +937,7 @@
   </section>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyFMeXs0Cj9EGUNyruTO3zBmNx4DLbSaLpE9rEy4cBzDwIIkARp0hOxx9SLrvYaX4GQ/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwO9nYJpraxXId8YHLo6URR-GJ9388bC6E90q4hhRitmQKTPIzIHyxTGUgZMWFX4XnR/exec';
 
     let state = {
       user: JSON.parse(localStorage.getItem('ef_user') || 'null'),
@@ -1524,6 +1524,15 @@
       return `${location.origin}${location.pathname}?ref=${encodeURIComponent(u.User_ID || '')}`;
     }
 
+    function isBankTxn(t) {
+      const type = String((t && t.Type) || '').toUpperCase();
+      return type.includes('BANK') || type.includes('KYC');
+    }
+
+    function getVisibleHistory() {
+      return (state.history || []).filter(t => !isBankTxn(t));
+    }
+
     function renderHome() {
       const u = state.user;
       if (!u) return;
@@ -1541,7 +1550,8 @@
       document.getElementById('refBannerPill').textContent = `₹${reward} BONUS`;
       document.getElementById('refBannerReward').textContent = `Earn ₹${reward} per referral`;
 
-      const listHtml = (state.history || []).slice(0, 4).map(txnRowHtml).join('') || '<p style="color:var(--muted);font-size:13px;">No transactions yet.</p>';
+      const visibleTxns = getVisibleHistory();
+      const listHtml = visibleTxns.slice(0, 4).map(txnRowHtml).join('') || '<p style="color:var(--muted);font-size:13px;">No transactions yet.</p>';
       document.getElementById('homeTxns').innerHTML = listHtml;
 
       if (u.Package_Status === 'EXPIRED') {
@@ -1593,7 +1603,8 @@
     }
 
     function renderAllHistory() {
-      document.getElementById('allTxns').innerHTML = (state.history || []).map(txnRowHtml).join('') || '<p style="color:var(--muted);">No records found.</p>';
+      const visibleTxns = getVisibleHistory();
+      document.getElementById('allTxns').innerHTML = visibleTxns.map(txnRowHtml).join('') || '<p style="color:var(--muted);">No records found.</p>';
     }
 
     function renderActivateView() {
