@@ -223,13 +223,45 @@
     .txn-item:last-child { border-bottom: none; }
     .txn-type { font-size: 14px; font-weight: 700; color: var(--text); }
     .txn-meta { font-size: 11px; color: var(--text); margin-top: 2px; word-break: break-word; }
-    .txn-right { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 82px; text-align: center; flex-shrink: 0; }
+    .txn-right { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; min-width: 86px; text-align: right; flex-shrink: 0; }
     .txn-amt { font-size: 14px; font-weight: 800; line-height: 1.2; color: var(--text); font-variant-numeric: tabular-nums; }
+    .txn-amt.credit-green { color: var(--primary-mid); }
     .badge { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; display: inline-block; margin-top: 4px; }
     .b-pending { background: #fef3c7; color: #92400e; }
     .b-ok { background: #dcfce7; color: #166534; }
     .b-bad { background: #fee2e2; color: #991b1b; }
     .verified-tick { display: inline-flex; align-items: center; gap: 4px; background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px; }
+
+    /* Referral Row-Wise Card (All Left-Aligned) */
+    .ref-row-card {
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ref-row-card:last-child { border-bottom: none; }
+    .ref-row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .ref-row-name { font-size: 14px; font-weight: 800; color: var(--text); }
+    .ref-row-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text);
+      text-align: left;
+    }
+
+    /* Admin User Detail Grid */
+    .admin-user-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+      font-size: 11px;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
     .admin-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     .admin-tab-btn { height: 40px; border: none; border-radius: 13px; background: #ffffff; color: var(--text); font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: var(--card-shadow); }
     .admin-tab-btn.active { background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%); color: #ffffff; box-shadow: 0 8px 18px rgba(20, 83, 45, 0.24); }
@@ -615,6 +647,7 @@
       adminUser: '',
       adminSecret: '',
       adminTab: 'requests',
+      adminUsersMap: {},
       googleInitialized: false,
       deferredInstall: null,
       busy: false,
@@ -969,6 +1002,10 @@
     function getReferralReward() { return Number((state.settings && state.settings.Referral_Commission) || 100); }
     function getReferralLink() { return `${location.origin}${location.pathname}?ref=${encodeURIComponent((state.user && state.user.User_ID) || '')}`; }
     function isBankTxn(t) { const type = String((t && t.Type) || '').toUpperCase(); return type.includes('BANK') || type.includes('KYC'); }
+    function isCreditTxn(t) {
+      const type = String((t && t.Type) || '').toUpperCase();
+      return type === 'DAILY_EARNING' || type === 'REFERRAL' || type === 'REFERRAL_BONUS' || type.includes('DAILY') || type.includes('REFERRAL');
+    }
     function getVisibleHistory() { return (state.history || []).filter(t => !isBankTxn(t)); }
 
     function renderHome() {
@@ -997,7 +1034,20 @@
     function txnRowHtml(t) {
       const cls = t.Status === 'SUCCESSFUL' ? 'b-ok' : (t.Status === 'REJECTED' ? 'b-bad' : 'b-pending');
       const label = t.Status === 'PENDING' ? 'PROCESSING' : t.Status;
-      return `<div class="txn-item"><div><div class="txn-type">${t.Type}</div><div class="txn-meta">${t.Requested_At || ''}</div></div><div class="txn-right"><div class="txn-amt">₹${t.Amount}</div><span class="badge ${cls}">${label}</span></div></div>`;
+      const isGreenCredit = isCreditTxn(t) && t.Status === 'SUCCESSFUL';
+      const amtText = (isGreenCredit ? '+' : '') + '₹' + Number(t.Amount || 0);
+      return `
+        <div class="txn-item">
+          <div>
+            <div class="txn-type">${t.Type}</div>
+            <div class="txn-meta">${t.Requested_At || ''}</div>
+          </div>
+          <div class="txn-right">
+            <div class="txn-amt ${isGreenCredit ? 'credit-green' : ''}">${amtText}</div>
+            <span class="badge ${cls}">${label}</span>
+          </div>
+        </div>
+      `;
     }
 
     function renderAllHistory() { document.getElementById('allTxns').innerHTML = getVisibleHistory().map(txnRowHtml).join('') || '<p style="color:var(--text);">No records found.</p>'; }
@@ -1048,15 +1098,18 @@
       document.getElementById('referralListBox').innerHTML = refs.map(r => {
         const isPaid = r.Bonus_Status === 'BONUS_PAID' || String(r.Package_Status || '').toUpperCase() === 'ACTIVE';
         const badgeCls = isPaid ? 'b-ok' : 'b-pending';
-        const statusText = isPaid ? `ACTIVE • +₹${reward}` : 'INACTIVE • No Bonus';
+        const bonusLabel = isPaid ? `+₹${reward}` : '₹0';
+        const statusText = isPaid ? 'ACTIVE • BONUS PAID' : 'INACTIVE • NO BONUS';
         return `
-          <div class="txn-item">
-            <div>
-              <div class="txn-type">${r.Name || '-'} • ${r.User_ID || '-'}</div>
-              <div class="txn-meta">Phone: ${r.Phone || '-'} • ${r.Created_At || ''}</div>
+          <div class="ref-row-card">
+            <div class="ref-row-top">
+              <div class="ref-row-name">${r.Name || '-'} • ${r.User_ID || '-'}</div>
+              <div class="txn-amt ${isPaid ? 'credit-green' : ''}">${bonusLabel}</div>
             </div>
-            <div class="txn-right">
-              <span class="badge ${badgeCls}">${statusText}</span>
+            <div class="ref-row-grid">
+              <div><b>Phone:</b> ${r.Phone || '-'}</div>
+              <div><b>Date:</b> ${r.Created_At || '-'}</div>
+              <div><span class="badge ${badgeCls}">${statusText}</span></div>
             </div>
           </div>
         `;
@@ -1082,10 +1135,31 @@
 
     function renderAdminUsersList(users) {
       const list = Array.isArray(users) ? users : [];
+      state.adminUsersMap = {};
+      list.forEach(u => {
+        if (u && u.User_ID) state.adminUsersMap[String(u.User_ID).trim().toUpperCase()] = u;
+      });
       document.getElementById('adminAllUsers').innerHTML = list.map(u => {
         const status = String(u.Package_Status || 'INACTIVE').toUpperCase();
         const badgeCls = status === 'ACTIVE' ? 'b-ok' : (status === 'EXPIRED' ? 'b-bad' : 'b-pending');
-        return `<div class="txn-item"><div><b>${u.Name || '-'}</b> • ${u.User_ID || '-'}<div class="txn-meta">Phone: ${u.Phone || '-'} | Cycle: ${u.Activation_Count || 0} | Refs: ${u.Cycle_Referrals || 0}</div></div><div class="txn-right"><div class="txn-amt">₹${Number(u.Wallet_Balance || 0)}</div><span class="badge ${badgeCls}">${status}</span></div></div>`;
+        return `
+          <div class="txn-item">
+            <div style="flex:1;min-width:0;">
+              <b>${u.Name || '-'}</b> • ${u.User_ID || '-'}
+              <div class="admin-user-meta">
+                <div><b>Phone:</b> ${u.Phone || '-'}</div>
+                <div><b>Total Refs:</b> ${Number(u.Active_Referrals || 0)}</div>
+                <div><b>Cycle:</b> ${Number(u.Activation_Count || 0)}</div>
+                <div><b>Cycle Refs:</b> ${Number(u.Cycle_Referrals || 0)}</div>
+                <div style="grid-column:1 / -1;"><b>Activation Date:</b> ${u.Active_Date || '-'}</div>
+              </div>
+            </div>
+            <div class="txn-right">
+              <div class="txn-amt">₹${Number(u.Wallet_Balance || 0)}</div>
+              <span class="badge ${badgeCls}">${status}</span>
+            </div>
+          </div>
+        `;
       }).join('') || '<p style="font-size:12px;color:var(--text);">No users found</p>';
     }
 
@@ -1093,6 +1167,33 @@
       state.adminUser = ''; state.adminSecret = ''; document.getElementById('adminSecretInput').value = '';
       document.getElementById('adminPanelBody').style.display = 'none'; document.getElementById('adminLockBtn').style.display = 'none';
       document.getElementById('adminAuthBox').style.display = 'block'; switchAdminTab('requests');
+    }
+
+    function confirmAdminAction(mode, action, id, summaryText, btn) {
+      if (state.busy) return;
+      if (mode === 'approve') {
+        showAlert(
+          'Confirm Approve',
+          `Are you sure you want to APPROVE this request?\n\n${summaryText}`,
+          () => runAdminAction(action, id, btn),
+          { okText: 'Approve', showCancel: true, cancelText: 'Cancel' }
+        );
+        return;
+      }
+      runAdminAction(action, id, btn);
+    }
+
+    async function runAdminAction(action, id, btn) {
+      if (state.busy) return;
+      setBusy(true, 'Processing...', btn);
+      const payload = { action, adminUser: state.adminUser, adminSecret: state.adminSecret };
+      if (action.indexOf('Wdl') !== -1) payload.reqId = id;
+      else payload.txnId = id;
+      try {
+        const data = await apiPost(payload);
+        setBusy(false, '', btn);
+        showAlert(data.ok ? 'Done' : 'Error', data.message, loadAdminPanel);
+      } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
     }
 
     async function loadAdminPanel() {
@@ -1112,13 +1213,65 @@
       sMinRef.value = s.Min_Referrals_Withdraw; sMinWdl.value = s.Min_Withdrawal; sMult.value = s.Withdrawal_Multiple; sStatus.value = s.Withdrawal_Status;
       sUpi.value = s.Admin_UPI; sAdminUser.value = s.Admin_User || uVal; sAdminPass.value = s.Admin_Password || pVal;
 
+      const usersList = data.users || data.allUsers || [];
+      renderAdminUsersList(usersList);
+
+      const getUserName = (uid) => {
+        const u = state.adminUsersMap[String(uid || '').trim().toUpperCase()];
+        return (u && u.Name) ? u.Name : '-';
+      };
+
       const combinedRequests = [
-        ...(data.pendingActivations || []).map(a => `<div class="txn-item"><div><b>${a.User_ID}</b> • ₹${a.Amount}<div class="txn-meta">UTR: ${a.UTR}</div></div><div style="display:flex;gap:6px;"><button class="btn btn-primary btn-sm" onclick="adminAct('adminApproveAct','${a.Txn_ID}',this)">Approve</button><button class="btn btn-danger btn-sm" onclick="adminAct('adminRejectAct','${a.Txn_ID}',this)">Reject</button></div></div>`),
-        ...(data.pendingWithdrawals || []).map(w => `<div class="txn-item"><div><b>${w.User_ID}</b> • ₹${w.Amount}<div class="txn-meta">Payout: ${w.UPI_ID}</div></div><div style="display:flex;gap:6px;"><button class="btn btn-primary btn-sm" onclick="adminWdl('adminApproveWdl','${w.Req_ID}',this)">Approve</button><button class="btn btn-danger btn-sm" onclick="adminWdl('adminRejectWdl','${w.Req_ID}',this)">Reject</button></div></div>`),
-        ...(data.pendingBanks || []).map(b => `<div class="txn-item"><div><b>${b.User_ID}</b><div class="txn-meta">${b.Bank_Info}</div></div><div style="display:flex;gap:6px;"><button class="btn btn-primary btn-sm" onclick="adminBank('adminApproveBank','${b.Txn_ID}',this)">Approve</button><button class="btn btn-danger btn-sm" onclick="adminBank('adminRejectBank','${b.Txn_ID}',this)">Reject</button></div></div>`)
+        ...(data.pendingActivations || []).map(a => {
+          const uname = getUserName(a.User_ID);
+          const summary = `Type: ACTIVATION\nName: ${uname}\nID: ${a.User_ID}\nUTR: ${a.UTR}\nAmount: ₹${a.Amount}`;
+          return `
+            <div class="txn-item">
+              <div>
+                <b>${uname}</b> • ${a.User_ID} • ₹${a.Amount}
+                <div class="txn-meta">UTR: ${a.UTR || '-'} | Date: ${a.Requested_At || '-'}</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-primary btn-sm" onclick="confirmAdminAction('approve','adminApproveAct','${a.Txn_ID}',${JSON.stringify(summary)},this)">Approve</button>
+                <button class="btn btn-danger btn-sm" onclick="confirmAdminAction('reject','adminRejectAct','${a.Txn_ID}',${JSON.stringify(summary)},this)">Reject</button>
+              </div>
+            </div>
+          `;
+        }),
+        ...(data.pendingWithdrawals || []).map(w => {
+          const uname = getUserName(w.User_ID);
+          const summary = `Type: WITHDRAWAL\nName: ${uname}\nID: ${w.User_ID}\nPayout: ${w.UPI_ID}\nAmount: ₹${w.Amount}`;
+          return `
+            <div class="txn-item">
+              <div>
+                <b>${uname}</b> • ${w.User_ID} • ₹${w.Amount}
+                <div class="txn-meta">Payout: ${w.UPI_ID || '-'} | Date: ${w.Requested_At || '-'}</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-primary btn-sm" onclick="confirmAdminAction('approve','adminApproveWdl','${w.Req_ID}',${JSON.stringify(summary)},this)">Approve</button>
+                <button class="btn btn-danger btn-sm" onclick="confirmAdminAction('reject','adminRejectWdl','${w.Req_ID}',${JSON.stringify(summary)},this)">Reject</button>
+              </div>
+            </div>
+          `;
+        }),
+        ...(data.pendingBanks || []).map(b => {
+          const uname = getUserName(b.User_ID);
+          const summary = `Type: BANK_KYC\nName: ${uname}\nID: ${b.User_ID}\nDetails: ${b.Bank_Info}`;
+          return `
+            <div class="txn-item">
+              <div>
+                <b>${uname}</b> • ${b.User_ID}
+                <div class="txn-meta">${b.Bank_Info || '-'} | Date: ${b.Requested_At || '-'}</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-primary btn-sm" onclick="confirmAdminAction('approve','adminApproveBank','${b.Txn_ID}',${JSON.stringify(summary)},this)">Approve</button>
+                <button class="btn btn-danger btn-sm" onclick="confirmAdminAction('reject','adminRejectBank','${b.Txn_ID}',${JSON.stringify(summary)},this)">Reject</button>
+              </div>
+            </div>
+          `;
+        })
       ];
       document.getElementById('adminAllRequests').innerHTML = combinedRequests.join('') || '<p style="font-size:12px;color:var(--text);">No pending requests</p>';
-      renderAdminUsersList(data.users || data.allUsers || []);
     }
 
     async function saveAdminSettings() {
@@ -1130,10 +1283,6 @@
         showAlert(data.ok ? 'Saved' : 'Error', data.message);
       } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
     }
-
-    async function adminAct(action, txnId, btn) { if (state.busy) return; setBusy(true, 'Processing...', btn); try { const data = await apiPost({ action, adminUser: state.adminUser, adminSecret: state.adminSecret, txnId }); setBusy(false, '', btn); showAlert(data.ok ? 'Done' : 'Error', data.message, loadAdminPanel); } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); } }
-    async function adminWdl(action, reqId, btn) { if (state.busy) return; setBusy(true, 'Processing...', btn); try { const data = await apiPost({ action, adminUser: state.adminUser, adminSecret: state.adminSecret, reqId }); setBusy(false, '', btn); showAlert(data.ok ? 'Done' : 'Error', data.message, loadAdminPanel); } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); } }
-    async function adminBank(action, txnId, btn) { if (state.busy) return; setBusy(true, 'Processing...', btn); try { const data = await apiPost({ action, adminUser: state.adminUser, adminSecret: state.adminSecret, txnId }); setBusy(false, '', btn); showAlert(data.ok ? 'Done' : 'Error', data.message, loadAdminPanel); } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); } }
 
     document.addEventListener('visibilitychange', () => { if (!document.hidden && state.user) refreshDashboard(false); });
     window.addEventListener('load', () => {
