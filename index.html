@@ -11,6 +11,7 @@
   <link id="manifestLink" rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2315803d'/%3E%3Cpath d='M16 26l14-12 10 10' fill='none' stroke='%23dcfce7' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 26l12-10 11 10z' fill='%2386efac' stroke='%23dcfce7' stroke-width='2' stroke-linejoin='round'/%3E%3Crect x='11' y='24' width='42' height='28' rx='7' fill='%23ffffff'/%3E%3Cpath d='M42 33h11v10H42a5 5 0 0 1 0-10z' fill='%2314532d'/%3E%3Ccircle cx='44.5' cy='38' r='2.5' fill='%23ffffff'/%3E%3C/svg%3E" />
   <title>EarnFlow</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --bg: #ffffff;
@@ -203,8 +204,50 @@
     }
     .auth-brand { margin-bottom: 18px; }
     .auth-heading { font-size: 24px; font-weight: 800; margin: 0 0 6px; color: var(--text); letter-spacing: -0.3px; }
-    .auth-sub { color: var(--text); font-size: 14px; margin: 0 0 22px; line-height: 1.45; }
+    .auth-sub { color: var(--text); font-size: 14px; margin: 0 0 14px; line-height: 1.45; }
     .field-stack { display: flex; flex-direction: column; gap: 14px; }
+
+    /* Top Google Auth Card on Registration */
+    .reg-google-top {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .manual-section-heading {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 2px;
+      padding: 0 2px;
+    }
+    .btn-google {
+      background: #ffffff;
+      color: var(--text);
+      border: none;
+      border-radius: 14px;
+      box-shadow: var(--card-shadow);
+    }
+    .btn-google:active {
+      box-shadow: var(--card-shadow-hover);
+    }
+    .google-g-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .google-status-note {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-mid);
+      min-height: 16px;
+    }
 
     /* Shadow-Only White Field Card */
     .field-card {
@@ -662,7 +705,7 @@
     </div>
   </section>
 
-  <!-- AUTH STEP 2B (UNREGISTERED): NAME, EMAIL, REFERRAL CODE (OPTIONAL) -->
+  <!-- AUTH STEP 2B (UNREGISTERED): TOP GOOGLE BUTTON + EDITABLE FIELDS + NEXT ON DATA FILLED -->
   <section id="view-reg-details" class="view">
     <div class="header">
       <div class="header-left">
@@ -671,24 +714,39 @@
       </div>
     </div>
     <div class="auth-wrap">
-      <h1 class="auth-heading">Basic Details</h1>
-      <p class="auth-sub" id="regPhoneHint">Mobile: -</p>
-      <div class="field-stack">
+      <div class="reg-google-top">
+        <h1 class="auth-heading" style="margin:0;">Basic Details</h1>
+        <p class="auth-sub" id="regPhoneHint" style="margin:0;">Mobile: -</p>
+        <button class="btn btn-google" id="googleContinueBtn" type="button" onclick="continueWithGoogleAutofill()">
+          <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29A11.97 11.97 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+        <div class="google-status-note" id="googleAutofillStatus"></div>
+      </div>
+
+      <div class="field-stack" id="regManualFields" style="display:none;">
+        <h2 class="manual-section-heading" id="regFieldsHeading">Manual Entry</h2>
         <div class="field-card focused">
           <label>Full Name</label>
-          <input id="regName" type="text" placeholder="Enter your full name" />
+          <input id="regName" type="text" placeholder="Enter your full name" oninput="syncRegNextButton()" />
         </div>
         <div class="field-card">
           <label>Email Address</label>
-          <input id="regEmail" type="email" placeholder="Enter your email address" />
+          <input id="regEmail" type="email" placeholder="Enter your email address" oninput="syncRegNextButton()" />
         </div>
         <div class="field-card">
           <label>Referral Code (Optional)</label>
           <input id="regRef" type="text" placeholder="Enter referral code if invited" />
         </div>
       </div>
+
       <div class="auth-footer">
-        <button class="btn btn-primary" onclick="goRegSetPassword()">Next</button>
+        <button class="btn btn-primary" id="regNextBtn" style="display:none;" onclick="goRegSetPassword()">Next</button>
       </div>
     </div>
   </section>
@@ -1066,6 +1124,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwO9nYJpraxXId8YHLo6URR-GJ9388bC6E90q4hhRitmQKTPIzIHyxTGUgZMWFX4XnR/exec';
+    const GOOGLE_CLIENT_ID = '897016653713-4ss203ndanfrb2uiomclcrit3hhhh0a7.apps.googleusercontent.com';
 
     let state = {
       user: JSON.parse(localStorage.getItem('ef_user') || 'null'),
@@ -1075,11 +1134,150 @@
       adminUser: '',
       adminSecret: '',
       adminTab: 'requests',
+      googleInitialized: false,
       deferredInstall: null,
       busy: false,
       syncing: false,
       stack: []
     };
+
+    function decodeJwtPayload(token) {
+      try {
+        const part = String(token || '').split('.')[1];
+        if (!part) return null;
+        const base64 = part.replace(/-/g, '+').replace(/_/g, '/');
+        const json = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+        return JSON.parse(json);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function syncRegNextButton() {
+      const nameVal = (document.getElementById('regName') && document.getElementById('regName').value || '').trim();
+      const emailVal = (document.getElementById('regEmail') && document.getElementById('regEmail').value || '').trim();
+      const nextBtn = document.getElementById('regNextBtn');
+      const ready = Boolean(nameVal && emailVal && emailVal.indexOf('@') !== -1);
+      if (nextBtn) nextBtn.style.display = ready ? 'inline-flex' : 'none';
+    }
+
+    function resetRegStepState() {
+      const manualBox = document.getElementById('regManualFields');
+      const headingEl = document.getElementById('regFieldsHeading');
+      const nextBtn = document.getElementById('regNextBtn');
+      const googleBtn = document.getElementById('googleContinueBtn');
+      const statusEl = document.getElementById('googleAutofillStatus');
+      if (manualBox) manualBox.style.display = 'none';
+      if (headingEl) headingEl.textContent = 'Manual Entry';
+      if (nextBtn) nextBtn.style.display = 'none';
+      if (googleBtn) googleBtn.style.display = 'inline-flex';
+      if (statusEl) statusEl.textContent = '';
+    }
+
+    function revealManualRegStep() {
+      const manualBox = document.getElementById('regManualFields');
+      const headingEl = document.getElementById('regFieldsHeading');
+      const googleBtn = document.getElementById('googleContinueBtn');
+      const statusEl = document.getElementById('googleAutofillStatus');
+      if (googleBtn) googleBtn.style.display = 'none';
+      if (headingEl) headingEl.textContent = 'Manual Entry';
+      if (manualBox) manualBox.style.display = 'flex';
+      if (statusEl) statusEl.textContent = 'Manual entry enabled';
+      syncRegNextButton();
+      const nameEl = document.getElementById('regName');
+      if (nameEl) nameEl.focus();
+    }
+
+    function applyGoogleProfileToReg(name, email) {
+      const nameEl = document.getElementById('regName');
+      const emailEl = document.getElementById('regEmail');
+      const manualBox = document.getElementById('regManualFields');
+      const headingEl = document.getElementById('regFieldsHeading');
+      const statusEl = document.getElementById('googleAutofillStatus');
+      if (name && nameEl) nameEl.value = name;
+      if (email && emailEl) emailEl.value = email;
+      if (headingEl) headingEl.textContent = 'Google Details (Editable)';
+      if (manualBox) manualBox.style.display = 'flex';
+      if (statusEl) statusEl.textContent = 'Google details auto-filled — you can edit if needed';
+      syncRegNextButton();
+    }
+
+    function triggerManualEntryAlert(reasonText) {
+      showAlert(
+        'Enter Manual',
+        reasonText || 'Google autofill did not work. Tap OK to enter your details manually.',
+        revealManualRegStep,
+        { okText: 'OK' }
+      );
+    }
+
+    function ensureGoogleClient() {
+      if (!(window.google && google.accounts && google.accounts.id)) return false;
+      if (!state.googleInitialized) {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: (response) => {
+            const payload = decodeJwtPayload(response && response.credential);
+            if (payload && (payload.name || payload.email)) {
+              applyGoogleProfileToReg(payload.name || '', payload.email || '');
+            } else {
+              triggerManualEntryAlert('Could not read Google account details. Tap OK to enter manually.');
+            }
+          }
+        });
+        state.googleInitialized = true;
+      }
+      return true;
+    }
+
+    async function continueWithGoogleAutofill() {
+      if (state.busy) return;
+      if (!navigator.onLine) {
+        return triggerManualEntryAlert('No internet connection for Google autofill. Tap OK to enter manually.');
+      }
+      if (!ensureGoogleClient()) {
+        return triggerManualEntryAlert('Google sign-in could not load. Tap OK to enter manually.');
+      }
+
+      if (window.google && google.accounts && google.accounts.oauth2 && google.accounts.oauth2.initTokenClient) {
+        try {
+          const tokenClient = google.accounts.oauth2.initTokenClient({
+            client_id: GOOGLE_CLIENT_ID,
+            scope: 'openid profile email',
+            callback: async (tokenResp) => {
+              if (!tokenResp || !tokenResp.access_token) {
+                return triggerManualEntryAlert('Google autofill did not complete. Tap OK to enter manually.');
+              }
+              try {
+                const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                  headers: { Authorization: 'Bearer ' + tokenResp.access_token }
+                });
+                const info = await res.json();
+                if (info && (info.name || info.email)) {
+                  applyGoogleProfileToReg(info.name || '', info.email || '');
+                } else {
+                  triggerManualEntryAlert('Google profile details were empty. Tap OK to enter manually.');
+                }
+              } catch (_) {
+                triggerManualEntryAlert('Unable to fetch Google profile. Tap OK to enter manually.');
+              }
+            }
+          });
+          tokenClient.requestAccessToken({ prompt: 'select_account' });
+          return;
+        } catch (_) {}
+      }
+
+      try {
+        google.accounts.id.prompt((notification) => {
+          if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+            triggerManualEntryAlert('Google prompt was blocked or skipped. Tap OK to enter manually.');
+          }
+        });
+      } catch (_) {
+        triggerManualEntryAlert('Google autofill failed. Tap OK to enter manually.');
+      }
+    }
 
     (function setupPWA() {
       const makePngIcon = (size) => {
@@ -1281,6 +1479,7 @@
       document.querySelectorAll('#drawer .nav-item').forEach(n => {
         n.classList.toggle('active', n.dataset.nav === name);
       });
+      if (name === 'reg-details') ensureGoogleClient();
       if (name === 'home') {
         if (state.user) {
           renderHome();
@@ -1378,6 +1577,7 @@
             go('auth-password');
           } else {
             document.getElementById('regPhoneHint').textContent = 'Mobile: ' + phone;
+            resetRegStepState();
             go('reg-details');
           }
           return;
@@ -2030,6 +2230,7 @@
         state.stack = [initial];
         history.replaceState({ view: initial, idx: 0 }, '', '#' + initial);
         activateView(initial);
+        ensureGoogleClient();
       }, 650);
     });
   </script>
