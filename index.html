@@ -635,7 +635,7 @@
   </section>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyGUEmIHFC2xx003nDMG9NbHY5CsWCa7vVqp7Oqq_CyodT6YHDxRwj7jAWaS0euBcrK/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxOj7eYjLyBUb6hVn0Yo6uhPl_iAPzA7jbfksYklZK0sq_ytxbTCF83_1SXZeqoAkZD/exec';
     const GOOGLE_CLIENT_ID = '897016653713-4ss203ndanfrb2uiomclcrit3hhhh0a7.apps.googleusercontent.com';
 
     let state = {
@@ -644,16 +644,24 @@
       history: JSON.parse(localStorage.getItem('ef_history') || '[]'),
       referrals: JSON.parse(localStorage.getItem('ef_referrals') || '[]'),
       authPhone: '',
-      adminUser: '',
-      adminSecret: '',
+      adminUser: localStorage.getItem('ef_admin_user') || '',
+      adminSecret: localStorage.getItem('ef_admin_secret') || '',
       adminTab: 'requests',
       adminUsersMap: {},
       googleInitialized: false,
       deferredInstall: null,
       busy: false,
       syncing: false,
+      syncTimer: null,
       stack: []
     };
+
+    function persistClientSync() {
+      if (state.user) localStorage.setItem('ef_user', JSON.stringify(state.user));
+      if (state.settings) localStorage.setItem('ef_settings', JSON.stringify(state.settings));
+      localStorage.setItem('ef_history', JSON.stringify(state.history || []));
+      localStorage.setItem('ef_referrals', JSON.stringify(state.referrals || []));
+    }
 
     function decodeJwtPayload(token) {
       try {
@@ -827,8 +835,8 @@
       if (name === 'activate') renderActivateView();
       if (name === 'withdraw') renderWithdrawView();
       if (name === 'referral') { renderReferralView(); refreshDashboard(false); }
-      if (name === 'history') renderAllHistory();
-      if (name === 'profile') renderProfileView();
+      if (name === 'history') { renderAllHistory(); refreshDashboard(false); }
+      if (name === 'profile') { renderProfileView(); refreshDashboard(false); }
     }
 
     function go(name, push = true) {
@@ -891,7 +899,7 @@
         const data = await apiPost({ action: 'register', phone: state.authPhone || normalizePhone(document.getElementById('authPhone').value), name: document.getElementById('regName').value, email: document.getElementById('regEmail').value, password: document.getElementById('regPass').value, confirmPassword: document.getElementById('regConfirm').value, referralCode: document.getElementById('regRef').value });
         setBusy(false, '', btn);
         if (!data.ok) return showAlert('Registration Failed', data.message);
-        state.user = data.user; localStorage.setItem('ef_user', JSON.stringify(data.user));
+        state.user = data.user; persistClientSync();
         showAlert('Success', 'Your account has been created.', () => { state.stack = []; go('home'); });
       } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
     }
@@ -903,7 +911,7 @@
         setBusy(false, '', btn);
         if (!data.ok) return showAlert('Login Failed', data.message);
         state.user = data.user; state.settings = data.settings; state.referrals = data.referrals || [];
-        localStorage.setItem('ef_user', JSON.stringify(data.user)); localStorage.setItem('ef_settings', JSON.stringify(data.settings)); localStorage.setItem('ef_referrals', JSON.stringify(state.referrals));
+        persistClientSync();
         state.stack = []; go('home');
       } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
     }
@@ -937,7 +945,7 @@
         const data = await apiPost({ action: 'submitBankDetails', userId: state.user.User_ID, bankHolder: document.getElementById('bHolder').value, bankAccount: document.getElementById('bAccount').value, bankIfsc: document.getElementById('bIfsc').value, bankName: document.getElementById('bName').value, bankUpi: document.getElementById('bUpi').value });
         setBusy(false, '', btn);
         if (!data.ok) return showAlert('Alert', data.message);
-        state.user = data.user; localStorage.setItem('ef_user', JSON.stringify(data.user));
+        state.user = data.user; persistClientSync();
         toggleBankForm(false); renderProfileView(); showAlert('Submitted', data.message);
       } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
     }
@@ -969,13 +977,14 @@
           const nextRefs = data.referrals || [];
           const changed = hasDashboardChanged(state.user, state.settings, state.history, state.referrals, data.user, data.settings, nextHistory, nextRefs);
           state.user = data.user; state.settings = data.settings; state.history = nextHistory; state.referrals = nextRefs;
-          localStorage.setItem('ef_user', JSON.stringify(data.user));
-          localStorage.setItem('ef_settings', JSON.stringify(data.settings));
-          localStorage.setItem('ef_history', JSON.stringify(nextHistory));
-          localStorage.setItem('ef_referrals', JSON.stringify(nextRefs));
+          persistClientSync();
           if (changed || manualSpin) {
             renderHome();
             renderReferralView();
+            renderAllHistory();
+            renderProfileView();
+            renderWithdrawView();
+            renderActivateView();
           }
         }
       } catch (_) {}
@@ -1164,7 +1173,9 @@
     }
 
     function lockAdminPanel() {
-      state.adminUser = ''; state.adminSecret = ''; document.getElementById('adminSecretInput').value = '';
+      state.adminUser = ''; state.adminSecret = '';
+      localStorage.removeItem('ef_admin_user'); localStorage.removeItem('ef_admin_secret');
+      document.getElementById('adminSecretInput').value = '';
       document.getElementById('adminPanelBody').style.display = 'none'; document.getElementById('adminLockBtn').style.display = 'none';
       document.getElementById('adminAuthBox').style.display = 'block'; switchAdminTab('requests');
     }
@@ -1192,19 +1203,21 @@
       try {
         const data = await apiPost(payload);
         setBusy(false, '', btn);
-        showAlert(data.ok ? 'Done' : 'Error', data.message, loadAdminPanel);
+        showAlert(data.ok ? 'Done' : 'Error', data.message, () => { loadAdminPanel(); refreshDashboard(false); });
       } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
     }
 
     async function loadAdminPanel() {
       if (state.busy) return; const btn = document.getElementById('adminUnlockBtn');
-      const uVal = document.getElementById('adminUserInput').value.trim(); const pVal = document.getElementById('adminSecretInput').value.trim();
+      const uVal = document.getElementById('adminUserInput').value.trim() || state.adminUser;
+      const pVal = document.getElementById('adminSecretInput').value.trim() || state.adminSecret;
       setBusy(true, 'Verifying...', btn); let data;
       try { data = await apiPost({ action: 'adminGetPending', adminUser: uVal, adminSecret: pVal }); }
       catch (_) { setBusy(false, '', btn); return showAlert('Network Error', 'Unable to connect to the server.'); }
       setBusy(false, '', btn); if (!data.ok) return showAlert('Unauthorized', data.message);
 
       state.adminUser = uVal; state.adminSecret = pVal;
+      localStorage.setItem('ef_admin_user', uVal); localStorage.setItem('ef_admin_secret', pVal);
       document.getElementById('adminAuthBox').style.display = 'none'; document.getElementById('adminPanelBody').style.display = 'block'; document.getElementById('adminLockBtn').style.display = 'inline-flex';
       switchAdminTab(state.adminTab || 'requests');
 
@@ -1279,12 +1292,21 @@
       try {
         const data = await apiPost({ action: 'adminUpdateSettings', adminUser: state.adminUser, adminSecret: state.adminSecret, settings: { Package_Price: Number(sPrice.value), Daily_Earning: Number(sDaily.value), Validity_Days: Number(sDays.value), Referral_Commission: Number(sRef.value), Min_Referrals_Withdraw: Number(sMinRef.value), Min_Withdrawal: Number(sMinWdl.value), Withdrawal_Multiple: Number(sMult.value), Withdrawal_Status: sStatus.value, Admin_UPI: sUpi.value, Admin_User: newUser, Admin_Password: newPass } });
         setBusy(false, '', btn);
-        if (data.ok) { state.adminUser = newUser; state.adminSecret = newPass; state.settings = data.settings; localStorage.setItem('ef_settings', JSON.stringify(data.settings)); const reward = getReferralReward(); document.getElementById('refBannerPill').textContent = `₹${reward} BONUS`; document.getElementById('refBannerReward').textContent = `Earn ₹${reward} per referral`; }
+        if (data.ok) { state.adminUser = newUser; state.adminSecret = newPass; localStorage.setItem('ef_admin_user', newUser); localStorage.setItem('ef_admin_secret', newPass); state.settings = data.settings; persistClientSync(); const reward = getReferralReward(); document.getElementById('refBannerPill').textContent = `₹${reward} BONUS`; document.getElementById('refBannerReward').textContent = `Earn ₹${reward} per referral`; }
         showAlert(data.ok ? 'Saved' : 'Error', data.message);
       } catch (_) { setBusy(false, '', btn); showAlert('Network Error', 'Unable to connect to the server.'); }
     }
 
+    function startSyncLoop() {
+      if (state.syncTimer) clearInterval(state.syncTimer);
+      state.syncTimer = setInterval(() => {
+        if (!document.hidden && state.user && !state.busy) refreshDashboard(false);
+      }, 30000);
+    }
+
     document.addEventListener('visibilitychange', () => { if (!document.hidden && state.user) refreshDashboard(false); });
+    window.addEventListener('focus', () => { if (state.user) refreshDashboard(false); });
+    window.addEventListener('online', () => { if (state.user) refreshDashboard(false); });
     window.addEventListener('load', () => {
       setTimeout(() => {
         document.getElementById('splash').classList.add('hide');
@@ -1293,6 +1315,7 @@
         history.replaceState({ view: initial, idx: 0 }, '', '#' + initial);
         activateView(initial);
         ensureGoogleClient();
+        startSyncLoop();
       }, 650);
     });
   </script>
